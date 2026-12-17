@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESG·碳（CBAM）× 溯源合规 × 地缘风险 多重智能体平台（13 Agents 集成版）</title>
+<style>:root{--blue:#0b5fa5;--blue-d:#083e6f;--ink:#1b2437;--muted:#5e6b84;--line:#dfe7f0;--bg:#f2f6fa;--gold:#b8860b;--gold-d:#8a6508;--ok:#1e8e5a;--warn:#d97c0b;--bad:#c94040;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px;}
+.hero{background:linear-gradient(135deg,#0e5fa8 0%,#083d6e 60%,#0b4c85 100%);color:#fff;padding:14px 0 4px;}
+.hero .bar{display:flex;justify-content:space-between;align-items:center;padding:0 0 6px;}
+.brand{font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:9px;}
+.logo{width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;font-family:"KaiTi","STKaiti",serif;}
+.agent-no{background:rgba(255,255,255,.14);padding:3px 12px;border-radius:999px;font-size:12px;}
+.hero h1{font-size:19px;}
+.hero p{opacity:.82;margin-top:4px;font-size:12.5px;max-width:880px;padding-bottom:12px;}
+.spa-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.spa-nav .bar{display:flex;gap:6px;padding:9px 16px;white-space:nowrap;max-width:1080px;margin:0 auto;}
+.navbtn{flex:0 0 auto;background:#e8f1f9;color:var(--blue-d);border:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+.navbtn.active{background:var(--blue);color:#fff;}
+.navbtn.gold.active{background:var(--gold);}
+.view[hidden]{display:none;}
+.view-head{margin-top:20px;}
+.view-head .vtag{display:inline-block;background:#e3eef8;color:var(--blue);border-radius:999px;padding:2px 12px;font-size:12px;font-weight:600;}
+.view-head h2{font-size:22px;margin:8px 0 0;color:var(--ink);}
+.view-head p{color:var(--muted);font-size:13px;margin-top:6px;max-width:880px;}
+.home-head{margin-top:20px;}
+.home-head h1{font-size:22px;}
+.home-head p{color:var(--muted);font-size:13px;max-width:880px;margin-top:6px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px;}
+.acard{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(8,62,111,.08);padding:16px 18px;border-top:3px solid var(--blue);cursor:pointer;transition:.15s;}
+.acard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(8,62,111,.14);}
+.acard.gold{border-top-color:var(--gold);}
+.acard .no{font-size:11px;color:var(--muted);letter-spacing:1px;}
+.acard h3{font-size:15px;color:var(--blue-d);margin:4px 0;}
+.acard p{font-size:12.5px;color:var(--muted);}
+.acard .go{font-size:12px;color:var(--blue);font-weight:600;margin-top:8px;}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(8,62,111,.08);padding:18px 20px;margin-top:16px;}
+.card h2{font-size:16px;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.card h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--blue);display:inline-block;}
+.card h3.sm{font-size:14px;margin:14px 0 6px;color:var(--blue-d);}
+.card .hint{color:var(--muted);font-size:12px;margin-bottom:12px;}
+.card ul{padding-left:20px;font-size:13px;}
+.card li{margin:5px 0;}
+.actions{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap;}
+button{cursor:pointer;border:none;border-radius:9px;font-size:14px;padding:9px 20px;font-family:inherit;transition:.15s;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{background:var(--blue-d);}
+.btn-ghost{background:#fff;color:var(--blue);border:1px solid var(--blue);}
+.btn-gold{background:var(--gold);color:#fff;}
+.btn-gold:hover{background:var(--gold-d);}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px;}
+.kpi{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(8,62,111,.08);padding:14px 16px;border-top:3px solid var(--blue);}
+.kpi .k-label{color:var(--muted);font-size:12px;}
+.kpi .k-val{font-size:21px;font-weight:800;margin-top:4px;color:var(--blue-d);word-break:break-all;}
+.kpi .k-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.kpi.gold{border-top-color:var(--gold)}.kpi.gold .k-val{color:var(--gold-d);}
+.kpi.ok{border-top-color:var(--ok)}.kpi.ok .k-val{color:var(--ok);}
+.kpi.bad{border-top-color:var(--bad)}.kpi.bad .k-val{color:var(--bad);}
+.tbl-wrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px;}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:560px;}
+th{background:#e8f1f9;color:var(--blue-d);font-weight:600;text-align:left;padding:8px 10px;white-space:nowrap;}
+td{padding:6px 10px;border-top:1px solid var(--line);white-space:nowrap;}
+tbody tr:nth-child(even) td{background:#f7fafd;}
+tr.hl td{background:#fff8e4;}
+.num{text-align:right;font-variant-numeric:tabular-nums;}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:600;}
+.b-blue{background:#e3eef8;color:var(--blue);}.b-green{background:#e6f4ec;color:var(--ok);}
+.b-gold{background:#f7eed6;color:var(--gold-d);}.b-red{background:#fbeaea;color:var(--bad);}
+.b-gray{background:#edf0f5;color:var(--muted);}.b-orange{background:#fdf0e3;color:#b26a00;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+canvas{width:100%;height:280px;display:block;margin-top:10px;}
+.scroll-y{max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;}
+.scroll-y table{min-width:100%;}
+input,select,textarea{font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:#fff;color:var(--ink);}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(11,95,165,.22);border-color:var(--blue);}
+textarea{width:100%;resize:vertical;}
+.param-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;margin-top:8px;}
+.pg-item{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;}
+.pg-item label{color:var(--muted);flex:1;}
+.pg-item input,.pg-item select{width:130px;text-align:right;}
+.pg-item select{text-align:left;}
+.form-row{display:flex;flex-direction:column;gap:5px;margin-top:10px;font-size:13px;}
+.form-row label{color:var(--muted);}
+.form-row input,.form-row select,.form-row textarea{width:100%;}
+.doc-out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin-top:14px;font-family:"SimSun","Songti SC","FangSong",serif;font-size:14.5px;line-height:1.9;white-space:pre-wrap;color:#1c2436;}
+.doc-out b{font-family:inherit;}
+.acc{border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden;}
+.acc summary{cursor:pointer;padding:10px 14px;background:#e8f1f9;font-size:13px;font-weight:600;color:var(--blue-d);list-style:none;}
+.acc summary::before{content:"▸ ";color:var(--gold);}
+.acc[open] summary::before{content:"▾ ";}
+.acc .acc-body{padding:10px 14px;font-size:13px;color:var(--ink);}
+.acc .acc-body p{margin:4px 0;}
+.chk{display:flex;align-items:flex-start;gap:8px;padding:7px 0;font-size:13px;border-bottom:1px dashed var(--line);}
+.chk:last-child{border-bottom:none;}
+.chk input{margin-top:3px;flex:0 0 auto;}
+.law{background:#eef4fa;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin-top:10px;font-size:12.5px;}
+.law b{color:var(--blue-d);}
+.disclaim{background:#fff8f0;border:1px solid #f2dfc2;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:12px;color:#8a6508;}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;color:var(--muted);}
+.legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
+.ai-card{margin-top:20px;background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(8,62,111,.08);overflow:hidden;border:1px solid var(--line);}
+.ai-head{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:700;color:var(--blue-d);background:linear-gradient(90deg,#e8f1f9,#fff);}
+.ai-head .chev{font-size:12px;color:var(--muted);font-weight:400;}
+.ai-body{padding:0 20px 16px;}
+.ai-msgs{max-height:320px;overflow-y:auto;padding:12px;background:#eef4fa;border-radius:10px;display:flex;flex-direction:column;gap:10px;min-height:110px;}
+.msg{max-width:88%;padding:9px 13px;border-radius:12px;font-size:13px;white-space:pre-wrap;word-break:break-word;}
+.msg.user{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:3px;}
+.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:3px;}
+.msg.bot.err{border-color:var(--bad);color:var(--bad);background:#fdf3f3;}
+.ai-input-row{display:flex;gap:10px;margin-top:12px;}
+.ai-input-row textarea{flex:1;resize:vertical;}
+.ai-links{display:flex;gap:18px;margin-top:10px;flex-wrap:wrap;}
+.ai-set-toggle{font-size:12px;color:var(--muted);cursor:pointer;}
+.ai-settings{margin-top:10px;background:#eef4fa;border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;}
+.ai-settings label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);}
+.ai-settings .full{grid-column:1/-1;}
+.ai-note{grid-column:1/-1;font-size:11px;color:var(--muted);}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:11px;line-height:1.8;}
+@media(max-width:640px){.grid2{grid-template-columns:1fr;}.view-head h2{font-size:19px;}.kpi .k-val{font-size:17px;}.hero h1{font-size:16px;}}
+/* ===== 本平台补充样式 ===== */
+.lane{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:6px;letter-spacing:.5px;margin-right:4px;}
+.lane-c{background:#e6f4ec;color:#1e8e5a;}.lane-t{background:#f7eed6;color:#8a6508;}.lane-g{background:#e3eef8;color:#0b5fa5;}.lane-x{background:#fbeaea;color:#c94040;}
+.flowbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:12px;}
+.flowbar .step{background:#eef4fa;border-radius:10px;padding:9px 12px;font-size:12px;border-left:3px solid var(--blue);}
+.flowbar .step b{display:block;font-size:12.5px;color:var(--blue-d);margin-bottom:2px;}
+.meter{height:8px;background:#e9eff5;border-radius:99px;overflow:hidden;min-width:60px;}
+.meter i{display:block;height:100%;background:var(--blue);border-radius:99px;}
+.meter.ok i{background:var(--ok);}.meter.warn i{background:var(--warn);}.meter.bad i{background:var(--bad);}
+.heat{display:inline-block;width:26px;height:26px;border-radius:6px;text-align:center;line-height:26px;font-size:11px;font-weight:700;}
+.h1{background:#e6f4ec;color:#1e8e5a;}.h2{background:#f5f2d2;color:#8a6508;}.h3{background:#fdf0e3;color:#b26a00;}.h4{background:#fbeaea;color:#c94040;}
+.deadline{display:inline-block;background:#fbeaea;color:#c94040;border-radius:6px;padding:1px 8px;font-size:11px;font-weight:700;}
+.deadline.warn{background:#fdf0e3;color:#b26a00;}
+.mini{font-size:11.5px;color:var(--muted);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+@media(max-width:640px){.two-col{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><div class="bar"><div class="brand"><span class="logo">合</span>ESG·碳 × 溯源合规 × 地缘风险 多重智能体平台</div><div class="agent-no">13 Agents · 三线协同 + 数据底座 · 单文件集成版</div></div><h1>出口合规，从「三个部门各说一句」到「一个结论可签字」</h1><p>CBAM 碳成本 / 产品碳足迹 / 供应商 ESG / 减排路径 ｜ 溯源完整度 / 强迫劳动尽调 / 法规矩阵 ｜ 制裁与出口管制 / 关税与原产地 / 物流韧性 / 客户问卷披露 —— 三条线各跑各的，最后在总控台合成一个「放行 / 条件放行 / 阻断」结论。全部离线可用；碳价、税率、风险指数均为演示值，以官方与专业机构现行口径为准。</p></div></header>
+<nav class="spa-nav"><div class="bar"><button class="navbtn" data-view="home">总览</button>
+<button class="navbtn gold" data-view="01">01 合规总控台</button>
+<button class="navbtn" data-view="02">02 CBAM</button>
+<button class="navbtn" data-view="03">03 碳足迹</button>
+<button class="navbtn" data-view="04">04 供应商ESG</button>
+<button class="navbtn gold" data-view="05">05 减排路径</button>
+<button class="navbtn" data-view="06">06 溯源</button>
+<button class="navbtn" data-view="07">07 劳动尽调</button>
+<button class="navbtn gold" data-view="08">08 法规矩阵</button>
+<button class="navbtn gold" data-view="09">09 制裁管制</button>
+<button class="navbtn" data-view="10">10 关税</button>
+<button class="navbtn" data-view="11">11 物流韧性</button>
+<button class="navbtn gold" data-view="12">12 披露</button><button class="navbtn" data-view="13">13 底座</button></div></nav>
+<div class="wrap">
+<section class="view" id="view-home"><div class="home-head"><h1>一个订单要过三道关：碳、溯源、地缘</h1><p>过去这三件事分属 EHS、采购、法务三个部门，各自有表格、各自有结论，到了客户问卷和海关问询时又对不上口径。本平台把三条线做成可分别运行、又能互相调用的智能体群：每条线给出自己的分数与证据缺口，总控台把它压成一个能签字、能对外答复的结论。第 13 个 Agent 是数据底座：它不算数，只管这些数从哪来、谁负责、落在哪个系统——因为口径不统一，算得再准也是假精确。</p></div>
+<div class="flowbar">
+<div class="step"><b>① 事实层</b>物料、重量、CN 编码、能耗、供应商、运输路径——先确认「算什么、算到哪一层」</div>
+<div class="step"><b>② 三线并行</b><span class="lane lane-c">碳</span><span class="lane lane-t">溯源</span><span class="lane lane-g">地缘</span> 各线独立评分，输出证据与缺口，不互相替代</div>
+<div class="step"><b>③ 合成裁决</b>总控台按红线一票否决 + 加权评分，输出放行 / 条件放行 / 阻断与责任人、时限</div>
+<div class="step"><b>④ 对外口径</b>客户问卷、CDP、海关问询、董事会材料统一取自同一套证据，避免三份口径打架</div>
+</div>
+<div class="grid">
+<div class="acard gold" data-view="01"><div class="no">AGENT 01 / 13 · <span class="lane lane-x">协同裁决</span></div><h3>合规总控台 Agent</h3><p>汇聚碳 / 溯源 / 地缘三线得分与证据，按「红线一票否决 + 加权评分」输出单一合规结论、放行条件、责任人时限与证据缺口清单；同时给出 18 个月整改路线。</p><div class="go">进入工具页 →</div></div>
+<div class="acard" data-view="02"><div class="no">AGENT 02 / 13 · <span class="lane lane-c">碳</span> CBAM</div><h3>CBAM 碳成本测算 Agent</h3><p>按净重、CN 编码、直接/间接排放与免费配额调整，测算应缴 CBAM 证书数量与欧元成本；扣减原产国已付碳价；输出季度预缴资金占用与单件成本。</p><div class="go">进入工具页 →</div></div>
+<div class="acard" data-view="03"><div class="no">AGENT 03 / 13 · <span class="lane lane-c">碳</span> 核算</div><h3>产品碳足迹（PCF）核算 Agent</h3><p>活动数据 × 排放因子：电力、天然气、铝锭/钢材、辅料、运输逐项核算；拆分 Scope 1/2/3，识别排放热点与数据不确定度，输出可直接填客户问卷的核算表。</p><div class="go">进入工具页 →</div></div>
+<div class="acard" data-view="04"><div class="no">AGENT 04 / 13 · <span class="lane lane-c">ESG</span> 准入</div><h3>供应商 ESG 尽调评分 Agent</h3><p>环境、劳工、治理、碳数据质量、合规记录、响应能力六维加权；红旗项（强迫劳动、环保处罚、无环评）一票降级；输出 A-D 评级与整改清单。</p><div class="go">进入工具页 →</div></div>
+<div class="acard gold" data-view="05"><div class="no">AGENT 05 / 13 · <span class="lane lane-c">碳</span> 减排</div><h3>减排路径与 MACC Agent</h3><p>绿电 PPA、废铝回用、电炉替代、运输方式切换、余热回收等措施的减排量与边际成本排序，生成边际减排成本曲线与三年优选组合，回答「先花哪一笔钱」。</p><div class="go">进入工具页 →</div></div>
+<div class="acard" data-view="06"><div class="no">AGENT 06 / 13 · <span class="lane lane-t">溯源</span> 完整度</div><h3>溯源链完整度核查 Agent</h3><p>矿/冶炼/加工/贸易/物流多层级节点清单，按「合同-发票-运单-地块坐标-第三方审计」五类证据评级；计算覆盖率、定位断点，生成补证任务与责任方。</p><div class="go">进入工具页 →</div></div>
+<div class="acard" data-view="07"><div class="no">AGENT 07 / 13 · <span class="lane lane-t">溯源</span> 尽调</div><h3>强迫劳动与供应链尽调 Agent</h3><p>按地区 × 行业 × 供应链层级生成风险地图与热力分；UFLPA 扣留应对五要素自查、CSDDD 尽职调查六步对齐，输出问卷答复要点与缺口。</p><div class="go">进入工具页 →</div></div>
+<div class="acard gold" data-view="08"><div class="no">AGENT 08 / 13 · <span class="lane lane-t">溯源</span> 法规</div><h3>产品法规矩阵 Agent</h3><p>品类 × 目标市场判定适用法规（CBAM / EUDR / DPP / 电池法规 / 化学品 / 包装），给出适用日期倒计时、必备文件与责任角色，避免「按旧清单报关被扣」。</p><div class="go">进入工具页 →</div></div>
+<div class="acard gold" data-view="09"><div class="no">AGENT 09 / 13 · <span class="lane lane-g">地缘</span> 筛查</div><h3>制裁与出口管制筛查 Agent</h3><p>交易对手、最终用户、船东/船旗、港口与 HS/双用途编码多维筛查；命中与近似命中分级处置（阻断 / 人工复核 / 放行），留痕可审计。</p><div class="go">进入工具页 →</div></div>
+<div class="acard" data-view="10"><div class="no">AGENT 10 / 13 · <span class="lane lane-g">地缘</span> 成本</div><h3>关税与原产地测算 Agent</h3><p>HS 归类、MFN + 反倾销/反补贴 + 加征叠加后的落地税率；比较 RCEP / 自贸协定 / 第三国转口的原产地规则与落地成本，给出最优路径与合规前提。</p><div class="go">进入工具页 →</div></div>
+<div class="acard" data-view="11"><div class="no">AGENT 11 / 13 · <span class="lane lane-g">地缘</span> 韧性</div><h3>物流中断与韧性 Agent</h3><p>航线、港口、单一来源、库存天数四维暴露度；模拟绕行 / 拥堵 / 关税跳变三种情景下的交付缺口，输出替代路径、缓冲库存与韧性评分。</p><div class="go">进入工具页 →</div></div>
+<div class="acard gold" data-view="12"><div class="no">AGENT 12 / 13 · <span class="lane lane-x">对外</span> 披露</div><h3>客户问卷与披露 Agent</h3><p>把客户 ESG 问卷 / CDP / CSRD 价值链问题映射到已有证据，分为「可答 / 部分可答 / 缺证据」；生成对外答复要点、免责边界与 0-30/30-90/90-180 天补齐路线。</p><div class="go">进入工具页 →</div></div>
+<div class="acard" data-view="13"><div class="no">AGENT 13 / 13 · <span class="lane lane-c">底座</span> 供给层</div><h3>数据底座 Agent</h3><p>把合规与供应链要用的数据拆成 8 域 40 个字段，逐字段定口径、系统落位（SAP/MES/SRM/Excel/无）与状态，算就绪度、找最弱域与关键缺口，输出 30/60/90 天建设路线——回答「这些数到底从哪来」。</p><div class="go">进入工具页 →</div></div>
+</div>
+<div class="card"><h2>四层如何真正协同：底座 → 三线 → 裁决 → 披露</h2>
+<div class="tbl-wrap"><table><thead><tr><th>协同点</th><th>上游输出</th><th>下游怎么用</th></tr></thead><tbody>
+<tr><td>碳数据 → CBAM</td><td>Agent 03 的边界、活动数据与因子</td><td>Agent 02 直接取「实测值」路径；若只能用默认值，02 会标注默认值溢价与补数据清单</td></tr>
+<tr><td>供应商 → 碳与溯源</td><td>Agent 04 的六维评分与红旗</td><td>红旗供应商的碳数据不进入 02 的实测值口径；06 的补证任务优先派给低分供应商</td></tr>
+<tr><td>减排 → 碳成本</td><td>Agent 05 的减排量与成本/吨</td><td>Agent 02 反算「减排后证书成本下降」，与 05 的投入做回收期比较</td></tr>
+<tr><td>溯源 → 地缘</td><td>Agent 06 的层级与产地节点</td><td>Agent 09 用产地与转运节点做制裁/管制复筛；Agent 11 用节点做中断暴露</td></tr>
+<tr><td>法规 → 全部</td><td>Agent 08 的适用法规与截止日</td><td>决定 02/06/07/12 的优先级：先做已生效且有罚则的，不做「未来可能适用」的</td></tr>
+<tr><td>结论 → 披露</td><td>Agent 01 的结论与证据缺口</td><td>Agent 12 只对外说已有证据支撑的话；缺口统一话术为「正在按计划补齐」，不承诺未验证事项</td></tr>
+<tr><td>底座 → 全部</td><td>Agent 13 的字段口径、系统落位与责任人</td><td>02/03 取净重与能耗、06 取批次与运单、09 取清单版本与筛查记录；未建的字段先补，不靠「再算一遍」</td></tr>
+</tbody></table></div></div>
+<div class="card"><h2>政策时点（用于排优先级，以官方公告为准）</h2><ul>
+<li><b>EU CBAM</b>：2026-01-01 起进入正式实施阶段（过渡期已于 2025-12-31 结束）；钢铁、铝、水泥、化肥、电力、氢六大行业按 CN 编码管理，同一进口商年度累计净重 50 吨以下可豁免（电力和氢不适用该门槛）；证书按季度价格预缴，首次年度清缴在 2027 年 9 月底前。下游产品（紧固件、线材等）扩容仍在立法进程中，不是既成事实。</li>
+<li><b>EU EUDR 零毁林</b>：大中型经营者 2026-12-30 起适用，小微多数自 2027-06-30（木材链小微不延）；七大类商品需尽职调查声明（DDS）与原料地块坐标，报关需 DDS 参考号；罚则上限可达欧盟营业额 4%。产品清单以 (EU) 2026/2102 等最新授权法规为准——按旧清单报关存在被扣风险。</li>
+<li><b>CSDDD / CS3D 企业可持续尽职调查</b>：分阶段适用，价值链尽调与气候转型计划是核心义务；欧委会 omnibus 简化方案会改动门槛与时间表，具体以最终生效文本为准。</li>
+<li><b>UFLPA 与出口管制</b>：美国对涉疆商品实行可反驳推定，扣留后需以完整证据链自证；制裁与双用途管制清单持续更新，交易对手与最终用户筛查须留痕。</li>
+<li><b>英国 UK CBAM</b>：按目前公布计划 2027-01-01 起实施，采用税收模式（HMRC 征管），与 EU 的证书模式不同，同一批货可能面对两套申报逻辑。</li>
+</ul>
+<div class="law"><b>怎么用这张表：</b>先用 Agent 08 确认「你的 SKU 到底命中哪几条、哪天生效」，再决定 02（碳成本）与 06/07（溯源尽调）的投入顺序。已生效 + 有罚则 + 客户已在问的，优先级最高；仍在立法进程中的，做能力储备不做重投入。</div></div>
+<div class="card"><h2>快速开始</h2><ul>
+<li><b>只有 10 分钟</b>：直接进 <b>Agent 01 合规总控台</b>，用默认演示参数跑一遍，看清「红线—加权—结论」的裁决逻辑，再回头替换成自己的数。</li>
+<li><b>要算碳账</b>：Agent 03（先算清自己的边界与活动数据）→ Agent 02（换算成 CBAM 证书成本）→ Agent 05（看减排投入划不划算）。顺序反了会得到「用默认值算出来的假精确」。</li>
+<li><b>要过客户审核</b>：Agent 04（供应商准入）→ Agent 06（溯源补证）→ Agent 07（强迫劳动风险）→ Agent 12（问卷怎么答）。</li>
+<li><b>要评估地缘敞口</b>：Agent 09（能不能交易）→ Agent 10（税负与原产地路径）→ Agent 11（断供与延误）。</li>
+<li><b>数据从哪来</b>：先跑 <b>Agent 13 数据底座</b>，把 40 个字段的「口径—落位—责任人」定下来，再回头看 02/03/06/09 里哪些数其实拿不到。</li>
+<li><b>接入自己的大模型</b>：每个 Agent 都有「复制当前Agent提示词」，粘到任意大模型/数字员工平台即可作为系统提示词；也可在底部「接口设置」填 OpenAI 兼容接口，Key 只存本机。</li>
+<li><b>数据说明</b>：内置碳价、排放因子、税率、风险指数、供应商与法规条目均为<b>演示/示例值</b>，用于演示方法链路；正式使用替换为实测值、官方税则与合同证据。</li>
+</ul></div>
+<div class="card"><h2>合规红线（务必阅读）</h2><ul>
+<li><b>不做法律结论</b>：本平台输出为内部管理与沟通参考，不构成法律、税务、海关归类或认证结论；归类、原产地与制裁判定以海关、主管机关与专业律师意见为准。</li>
+<li><b>不承诺放行</b>：不承诺「必过 CBAM 申报」「必过 EUDR 报关」「不被 CBP 扣留」；所有评分都是风险提示，不是许可。</li>
+<li><b>默认值有代价</b>：CBAM 允许在限定条件下使用默认值，但默认值通常高于实测值并可能附加加成，长期看是成本；能用实测值就不要停在默认值。</li>
+<li><b>证据优先于叙述</b>：溯源与尽调结论必须有可核查证据（合同、发票、运单、地块坐标、审计报告）；没有证据的漂亮表述在问询时会被击穿。</li>
+<li><b>敏感信息</b>：供应商名单、碳数据、客户问卷属商业敏感信息，外发前脱敏并取得授权；不要把客户问卷原样贴进公共大模型。</li>
+<li><b>不编造</b>：数据不足时，AI 与页面先列「需要什么」，不用假设代替结论。</li>
+</ul></div></section>
+<section class="view" id="view-01" hidden><div class="view-head"><span class="vtag">AGENT 01 / 13 · 协同裁决</span><h2>合规总控台 Agent</h2><p>三线各自打分，这里做两件事：<b>红线一票否决</b>（触线不谈分数）+ <b>加权合成</b>（把三条线的分数压成一个可解释的总分）。输出不是一个百分比，而是一句能签字的话：放行 / 条件放行（列明条件与责任人）/ 阻断（列明解除条件）。</p></div>
+<section class="card">
+  <h2>订单与三线输入</h2>
+  <div class="param-grid">
+    <div class="pg-item"><label>订单/项目名称</label><input id="01-order" value="北欧客户铝型材年度框架单"></div>
+    <div class="pg-item"><label>目标市场</label><select id="01-mkt"><option selected>欧盟</option><option>美国</option><option>英国</option><option>欧盟+美国</option></select></div>
+    <div class="pg-item"><label>订单金额（万欧元）</label><input id="01-amt" type="number" value="420"></div>
+    <div class="pg-item"><label>客户要求交样/交付日</label><input id="01-due" type="date" value="2027-03-31"></div>
+    <div class="pg-item"><label>碳线得分（0-100，来自02/03/05）</label><input id="01-s1" type="number" value="62"></div>
+    <div class="pg-item"><label>溯源线得分（0-100，来自06/07/08）</label><input id="01-s2" type="number" value="55"></div>
+    <div class="pg-item"><label>地缘线得分（0-100，来自09/10/11）</label><input id="01-s3" type="number" value="71"></div>
+    <div class="pg-item"><label>碳线权重</label><input id="01-w1" type="number" value="35"></div>
+    <div class="pg-item"><label>溯源线权重</label><input id="01-w2" type="number" value="35"></div>
+    <div class="pg-item"><label>地缘线权重</label><input id="01-w3" type="number" value="30"></div>
+  </div>
+  <h3 class="sm">红线项（勾选 = 已命中，命中即触发一票否决或强制条件）</h3>
+  <div id="01-redlines"></div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="01-btn-run">生成合规结论</button>
+    <button class="btn-ghost" id="01-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="01-btn-export">导出 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>裁决结果</h2>
+  <div class="kpis" id="01-kpis"></div>
+  <div id="01-res"></div>
+  <canvas id="01-chart"></canvas>
+  <div class="legend"><span><span class="sw" style="background:#0b5fa5"></span>三线得分</span><span><span class="sw" style="background:#1e8e5a"></span>放行阈值 75</span><span><span class="sw" style="background:#c94040"></span>条件线 60</span></div>
+  <div id="01-table"></div>
+</section>
+<section class="card">
+  <h2>裁决口径（可解释，不黑箱）</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>结论</th><th>触发条件</th><th>放行含义</th></tr></thead><tbody>
+   <tr><td><span class="badge b-green">放行</span></td><td style="white-space:normal">红线 0 且加权总分 ≥75</td><td style="white-space:normal">可签约、可报关、可对客户出具合规声明（声明范围限于已有证据）</td></tr>
+   <tr><td><span class="badge b-gold">条件放行</span></td><td style="white-space:normal">红线 0 且 60-74；或命中 1-2 项「可控红线」</td><td style="white-space:normal">可推进但不许出货/交付：条件清单逐项关闭后才转为放行</td></tr>
+   <tr><td><span class="badge b-red">阻断</span></td><td style="white-space:normal">命中任一「绝对红线」（制裁命中、强迫劳动实证、无证伪造）或红线 ≥3</td><td style="white-space:normal">暂停交易与交付；先做法律与主管机关路径评估，不由业务自行放行</td></tr>
+  </tbody></table></div>
+  <div class="law"><b>为什么红线优先于分数：</b>碳数据差可以补、溯源断点可以补，但「交易对手在制裁名单」「供应商存在强迫劳动实证」是法律事实，不会因为其他两项分数高而被平均掉。用加权平均处理法律问题，是合规体系最常见的失效方式。</div>
+</section>
+<div class="disclaim">重要声明：本页结论为内部管理裁决参考，不构成法律意见或官方许可；红线项与阈值可按企业风险偏好调整，但调整须经合规负责人批准并留痕；涉及制裁、强迫劳动与海关归类的争议，须由专业律师与主管机关确认。</div></section>
+
+<section class="view" id="view-02" hidden><div class="view-head"><span class="vtag">AGENT 02 / 13 · <span class="lane lane-c">碳</span> CBAM</span><h2>CBAM 碳成本测算 Agent</h2><p>核心公式：<b>应缴证书 =（产品内含排放 − 免费配额调整量）− 原产国已付碳价折算抵扣</b>。这里把每个变量拆开给你看，避免「只知道要交钱，不知道钱花在哪一项」。默认值路径与实测值路径并排比较，直接显示「不补数据要多付多少」。</p></div>
+<section class="card">
+  <h2>产品与排放参数</h2>
+  <div class="param-grid">
+    <div class="pg-item"><label>产品</label><input id="02-prod" value="铝合金型材 6063-T5"></div>
+    <div class="pg-item"><label>CN 编码（示例）</label><select id="02-cn"><option value="7604">7604 铝条/杆/型材</option><option value="7616">7616 其他铝制品（含紧固件）</option><option value="7308">7308 钢铁结构件</option><option value="7318">7318 钢铁紧固件</option><option value="2523">2523 水泥</option><option value="3105">3105 矿物/化学肥料</option><option value="2804">2804 氢</option></select></div>
+    <div class="pg-item"><label>年度对欧出口量（吨）</label><input id="02-qty" type="number" value="3600"></div>
+    <div class="pg-item"><label>件重（kg/件，用于单件成本）</label><input id="02-pcs" type="number" value="12.5"></div>
+    <div class="pg-item"><label>直接排放（tCO2e/吨）</label><input id="02-dir" type="number" step="0.01" value="1.85"></div>
+    <div class="pg-item"><label>间接排放（tCO2e/吨）</label><input id="02-ind" type="number" step="0.01" value="4.60"></div>
+    <div class="pg-item"><label>间接排放是否计入</label><select id="02-incind"><option value="1" selected>计入（铝等）</option><option value="0">不计入（仅直接排放）</option></select></div>
+    <div class="pg-item"><label>排放数据口径</label><select id="02-basis"><option value="0" selected>默认值（未取得实测）</option><option value="1">实测值（工厂核算+核证）</option></select></div>
+    <div class="pg-item"><label>EU ETS / 证书价格（EUR/t）</label><input id="02-eua" type="number" step="0.01" value="75.28"></div>
+    <div class="pg-item"><label>免费配额调整比例（%）</label><input id="02-free" type="number" step="0.1" value="97.5"></div>
+    <div class="pg-item"><label>原产国已付碳价（元/tCO2e）</label><input id="02-paid" type="number" value="80"></div>
+    <div class="pg-item"><label>汇率 EUR/CNY</label><input id="02-fx" type="number" step="0.01" value="7.80"></div>
+    <div class="pg-item"><label>默认值加成（%）</label><input id="02-markup" type="number" value="10"></div>
+    <div class="pg-item"><label>产品货值（EUR/吨）</label><input id="02-value" type="number" value="3850"></div>
+  </div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="02-btn-run">测算 CBAM 成本</button>
+    <button class="btn-ghost" id="02-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="02-btn-export">导出 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>测算结果</h2>
+  <div class="kpis" id="02-kpis"></div>
+  <div id="02-res"></div>
+  <canvas id="02-chart"></canvas>
+  <div class="legend"><span><span class="sw" style="background:#0b5fa5"></span>默认值口径</span><span><span class="sw" style="background:#1e8e5a"></span>实测值口径</span></div>
+  <div id="02-table"></div>
+</section>
+<section class="card">
+  <h2>四本账：钱到底花在哪</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>科目</th><th>口径</th><th>常见错误</th></tr></thead><tbody>
+   <tr><td>内含排放</td><td style="white-space:normal">直接排放 + 间接排放（按产品类别决定是否计入）</td><td style="white-space:normal">只报直接排放，漏掉外购电力；或用企业总排放除以产量当产品排放</td></tr>
+   <tr><td>免费配额调整</td><td style="white-space:normal">按 EU ETS 免费配额递减节奏扣减，比例逐年下降</td><td style="white-space:normal">沿用上一年比例；把「免费」理解为「不用算」</td></tr>
+   <tr><td>已付碳价抵扣</td><td style="white-space:normal">原产国实际支付的碳价，按可核证金额折算</td><td style="white-space:normal">拿碳市场价格当「已付」；无缴费凭证，抵扣不被认可</td></tr>
+   <tr><td>证书与价格</td><td style="white-space:normal">证书按季度价格购入，年度清缴；价格随 EU ETS 波动</td><td style="white-space:normal">用年度均价拍脑袋；忽略季度价格与资金占用</td></tr>
+  </tbody></table></div>
+  <div class="law"><b>默认值的代价：</b>默认值是「不用补数据也能报」的通道，但通常高于企业真实排放，并可能附加加成；一旦客户或进口商要求实测值，之前按默认值报的数据无法回改。测算里把两条路径并排，就是为了让「补数据的投入」对上「多缴的证书费」。</div>
+</section>
+<div class="disclaim">重要声明：本页碳价、免费配额比例、默认值加成与汇率均为演示值；CBAM 适用范围、CN 编码、默认值与核算规则以欧盟官方现行法规与实施条例为准；测算结果不构成申报结论，正式申报须由授权申报人及其核算机构完成。</div></section>
+
+<section class="view" id="view-03" hidden><div class="view-head"><span class="vtag">AGENT 03 / 13 · <span class="lane lane-c">碳</span> 核算</span><h2>产品碳足迹（PCF）核算 Agent</h2><p>先把「算到哪一层」定清楚：单位产品、cradle-to-gate（摇篮到大门）。活动数据 × 排放因子逐项累加，拆成 Scope 1（燃料与工艺）/ Scope 2（外购电与热）/ Scope 3（原材料与运输）。每项都标数据质量等级——因为问卷审核问的第一句往往是「这个数怎么来的」。</p></div>
+<section class="card">
+  <h2>产量与单位</h2>
+  <div class="param-grid">
+    <div class="pg-item"><label>产品</label><input id="03-prod" value="铝合金型材 6063-T5"></div>
+    <div class="pg-item"><label>年产量（吨）</label><input id="03-out" type="number" value="12000"></div>
+    <div class="pg-item"><label>核算边界</label><select id="03-bound"><option selected>摇篮到大门（cradle-to-gate）</option><option>大门到大门（gate-to-gate）</option></select></div>
+    <div class="pg-item"><label>电力排放因子（kgCO2e/kWh）</label><input id="03-ef-el" type="number" step="0.01" value="0.5568"></div>
+    <div class="pg-item"><label>天然气因子（kgCO2e/m³）</label><input id="03-ef-gas" type="number" step="0.01" value="2.16"></div>
+    <div class="pg-item"><label>原铝因子（kgCO2e/kg）</label><input id="03-ef-al" type="number" step="0.01" value="8.60"></div>
+    <div class="pg-item"><label>再生铝因子（kgCO2e/kg）</label><input id="03-ef-real" type="number" step="0.01" value="0.60"></div>
+    <div class="pg-item"><label>运输因子（kgCO2e/吨公里）</label><input id="03-ef-tr" type="number" step="0.001" value="0.062"></div>
+  </div>
+  <h3 class="sm">单位产品活动数据（每吨产品）</h3>
+  <div class="param-grid">
+    <div class="pg-item"><label>外购电力（kWh/t）</label><input id="03-el" type="number" value="1450"></div>
+    <div class="pg-item"><label>天然气（m³/t）</label><input id="03-gas" type="number" value="95"></div>
+    <div class="pg-item"><label>原铝投入（kg/t）</label><input id="03-al" type="number" value="1020"></div>
+    <div class="pg-item"><label>再生铝投入（kg/t）</label><input id="03-real" type="number" value="0"></div>
+    <div class="pg-item"><label>辅料与耗材（kgCO2e/t）</label><input id="03-aux" type="number" value="180"></div>
+    <div class="pg-item"><label>原料运输距离（km）</label><input id="03-km" type="number" value="850"></div>
+    <div class="pg-item"><label>成品运输距离（km）</label><input id="03-km2" type="number" value="220"></div>
+  </div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="03-btn-run">核算碳足迹</button>
+    <button class="btn-ghost" id="03-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="03-btn-export">导出 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>核算结果</h2>
+  <div class="kpis" id="03-kpis"></div>
+  <div id="03-res"></div>
+  <canvas id="03-chart"></canvas>
+  <div class="legend"><span><span class="sw" style="background:#0b5fa5"></span>Scope 1 燃料与工艺</span><span><span class="sw" style="background:#b8860b"></span>Scope 2 外购电力</span><span><span class="sw" style="background:#1e8e5a"></span>Scope 3 原料与运输</span></div>
+  <div id="03-table"></div>
+</section>
+<section class="card">
+  <h2>数据质量分级（客户与核证方都会问）</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>等级</th><th>含义</th><th>典型来源</th><th>可用场景</th></tr></thead><tbody>
+   <tr><td><span class="badge b-green">A 实测</span></td><td style="white-space:normal">分表计量 + 供应商实测因子 + 第三方核证</td><td style="white-space:normal">电表、燃气表、供应商 EPD、核证报告</td><td style="white-space:normal">CBAM 实测值申报、客户 PCF 正式披露</td></tr>
+   <tr><td><span class="badge b-blue">B 计算</span></td><td style="white-space:normal">发票/账单总额 + 权威因子（如电网平均因子）</td><td style="white-space:normal">电费单、采购发票、国家/区域因子库</td><td style="white-space:normal">内部管理、客户初步问卷</td></tr>
+   <tr><td><span class="badge b-gold">C 估算</span></td><td style="white-space:normal">行业均值、同类产品折算、供应商口头数据</td><td style="white-space:normal">行业报告、数据库默认值</td><td style="white-space:normal">仅用于筛查热点，不得作为对外申报依据</td></tr>
+  </tbody></table></div>
+  <div class="law"><b>最常见的三个错：</b>① 用企业总电耗除以总产量，却把办公与生活用电混进工业口径；② 原铝与再生铝混用同一因子，导致减排努力无法体现；③ 边界写「摇篮到大门」但漏掉原料运输，数字好看却经不起审核。</div>
+</section>
+<div class="disclaim">重要声明：本页排放因子（电网、天然气、原铝、运输）为示例值，不同年度、区域与数据库口径差异较大；正式核算须采用可追溯的因子版本（如国家温室气体清单、Ecoinvent、供应商 EPD），并按 ISO 14067 / GHG Protocol 由具备能力的机构复核。</div></section>
+
+<section class="view" id="view-04" hidden><div class="view-head"><span class="vtag">AGENT 04 / 13 · <span class="lane lane-c">ESG</span> 准入</span><h2>供应商 ESG 尽调评分 Agent</h2><p>ESG 评分最容易做成「填表游戏」：供应商自报一堆 90 分，出事时一句「已提供资料」挡不住。这里的做法是：自报分只作参考，<b>证据等级</b>决定分数能不能用；红旗项（强迫劳动、环保处罚、无环评）不参与加权，直接降级。</p></div>
+<section class="card">
+  <h2>被评供应商</h2>
+  <div class="param-grid">
+    <div class="pg-item"><label>供应商名称</label><input id="04-name" value="华东某铝业（演示）"></div>
+    <div class="pg-item"><label>所在地区</label><select id="04-reg"><option selected>中国华东</option><option>中国西北</option><option>东南亚</option><option>南亚</option><option>欧洲</option></select></div>
+    <div class="pg-item"><label>供应链层级</label><select id="04-tier"><option selected>Tier 1 直接供应商</option><option>Tier 2 二级（冶炼/加工）</option><option>Tier 3 三级（矿山/原料）</option></select></div>
+    <div class="pg-item"><label>年采购额（万元）</label><input id="04-amt" type="number" value="8600"></div>
+    <div class="pg-item"><label>证据等级</label><select id="04-ev"><option value="1">A 第三方审计/公开报告</option><option value="0.85" selected>B 内部文件+抽样核验</option><option value="0.7">C 供应商自报</option></select></div>
+  </div>
+  <h3 class="sm">六维自评分（0-100，会按证据等级折算）</h3>
+  <div class="param-grid">
+    <div class="pg-item"><label>环境管理（环评/排污许可/能耗）</label><input id="04-e" type="number" value="78"></div>
+    <div class="pg-item"><label>劳工与人权（工时/工资/自由择业）</label><input id="04-s" type="number" value="66"></div>
+    <div class="pg-item"><label>治理与合规（反腐败/诉讼/披露）</label><input id="04-g" type="number" value="72"></div>
+    <div class="pg-item"><label>碳数据质量（实测/因子/核证）</label><input id="04-c" type="number" value="58"></div>
+    <div class="pg-item"><label>合规记录（近三年处罚/整改）</label><input id="04-r" type="number" value="80"></div>
+    <div class="pg-item"><label>响应与配合（问卷/审厂/整改速度）</label><input id="04-resp" type="number" value="85"></div>
+  </div>
+  <h3 class="sm">六维权重（合计不必等于 100，按比例归一）</h3>
+  <div class="param-grid">
+    <div class="pg-item"><label>环境</label><input id="04-w-e" type="number" value="22"></div>
+    <div class="pg-item"><label>劳工</label><input id="04-w-s" type="number" value="22"></div>
+    <div class="pg-item"><label>治理</label><input id="04-w-g" type="number" value="14"></div>
+    <div class="pg-item"><label>碳数据</label><input id="04-w-c" type="number" value="18"></div>
+    <div class="pg-item"><label>合规记录</label><input id="04-w-r" type="number" value="14"></div>
+    <div class="pg-item"><label>响应配合</label><input id="04-w-resp" type="number" value="10"></div>
+  </div>
+  <h3 class="sm">红旗项（勾选 = 已确认存在）</h3>
+  <div id="04-flags"></div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="04-btn-run">生成 ESG 评级</button>
+    <button class="btn-ghost" id="04-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="04-btn-export">导出 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>评级结果</h2>
+  <div class="kpis" id="04-kpis"></div>
+  <div id="04-res"></div>
+  <canvas id="04-chart"></canvas>
+  <div id="04-table"></div>
+</section>
+<section class="card">
+  <h2>评级与处置口径</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>评级</th><th>条件</th><th>处置</th></tr></thead><tbody>
+   <tr><td><span class="badge b-green">A · 战略供应商</span></td><td style="white-space:normal">折算分 ≥82 且红旗 0</td><td style="white-space:normal">优先份额，可共同投入减排项目（衔接 Agent 05）</td></tr>
+   <tr><td><span class="badge b-blue">B · 合格供应商</span></td><td style="white-space:normal">70-81 且红旗 0</td><td style="white-space:normal">正常合作，限期补齐低分维度</td></tr>
+   <tr><td><span class="badge b-gold">C · 观察供应商</span></td><td style="white-space:normal">55-69 且红旗 0</td><td style="white-space:normal">不新增份额；整改复核通过后恢复；关键件需备选</td></tr>
+   <tr><td><span class="badge b-red">D · 暂停/淘汰</span></td><td style="white-space:normal">&lt;55 或红旗 ≥1</td><td style="white-space:normal">暂停新单；涉强迫劳动与重大环保违法按法律路径处理，不由采购自行放行</td></tr>
+  </tbody></table></div>
+  <div class="law"><b>证据等级折算的理由：</b>同一句「我们的工时符合法规」，A 级有第三方审计支撑、C 级只是自述，风险完全不同。折算系数不是精确科学，但它让「谁在裸奔」在台账上一目了然。</div>
+</section>
+<div class="disclaim">重要声明：本页评分为内部准入管理参考，不构成审计或法律结论；红旗项须经核实（核查、访谈、第三方审计）后方可定性，涉及强迫劳动、环境违法等事项应咨询专业机构并按规定报告。</div></section>
+<section class="view" id="view-05" hidden><div class="view-head"><span class="vtag">AGENT 05 / 13 · <span class="lane lane-c">碳</span> 减排</span><h2>减排路径与 MACC Agent</h2><p>减排不是「都做」，而是<b>排序</b>：把每项措施的减排量、年成本、寿命换成「元/吨CO₂e」，再与内部碳价（或 CBAM 证书价格折算）比较——低于碳价的先做，高于碳价的等价格或等技术。这张图就是向老板要预算时最有力的一页。</p></div>
+<section class="card">
+  <h2>目标与价格锚</h2>
+  <div class="param-grid">
+    <div class="pg-item"><label>基准年排放（tCO2e）</label><input id="05-base" type="number" value="42000"></div>
+    <div class="pg-item"><label>减排目标（%）</label><input id="05-target" type="number" value="12"></div>
+    <div class="pg-item"><label>内部碳价（元/tCO2e）</label><input id="05-price" type="number" value="780"></div>
+    <div class="pg-item"><label>规划期（年）</label><input id="05-years" type="number" value="10"></div>
+  </div>
+  <h3 class="sm">措施清单（可改：年减排量 tCO₂e / 一次性+年运行成本 万元 / 寿命 年）</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>措施</th><th class="num">年减排(t)</th><th class="num">年成本(万元)</th><th class="num">寿命(年)</th><th>备注</th></tr></thead><tbody id="05-rows">
+   <tr><td>绿电 PPA（外购绿电）</td><td class="num"><input id="05-m1" type="number" value="1500" style="width:80px"></td><td class="num"><input id="05-c1" type="number" value="42" style="width:80px"></td><td class="num"><input id="05-l1" type="number" value="10" style="width:60px"></td><td>受绿电供应与证书影响</td></tr>
+   <tr><td>提高再生铝比例（废铝回用）</td><td class="num"><input id="05-m2" type="number" value="3200" style="width:80px"></td><td class="num"><input id="05-c2" type="number" value="220" style="width:80px"></td><td class="num"><input id="05-l2" type="number" value="10" style="width:60px"></td><td>需解决废铝来源与杂质</td></tr>
+   <tr><td>电炉替代燃气炉</td><td class="num"><input id="05-m3" type="number" value="1800" style="width:80px"></td><td class="num"><input id="05-c3" type="number" value="380" style="width:80px"></td><td class="num"><input id="05-l3" type="number" value="12" style="width:60px"></td><td>资本开支大，需电网容量</td></tr>
+   <tr><td>运输方式切换（空运→海运/铁路）</td><td class="num"><input id="05-m4" type="number" value="600" style="width:80px"></td><td class="num"><input id="05-c4" type="number" value="-25" style="width:80px"></td><td class="num"><input id="05-l4" type="number" value="5" style="width:60px"></td><td>负成本：省运费还减碳</td></tr>
+   <tr><td>余热回收</td><td class="num"><input id="05-m5" type="number" value="900" style="width:80px"></td><td class="num"><input id="05-c5" type="number" value="150" style="width:80px"></td><td class="num"><input id="05-l5" type="number" value="8" style="width:60px"></td><td>与产线改造同步做更省</td></tr>
+   <tr><td>厂房屋顶光伏</td><td class="num"><input id="05-m6" type="number" value="700" style="width:80px"></td><td class="num"><input id="05-c6" type="number" value="260" style="width:80px"></td><td class="num"><input id="05-l6" type="number" value="15" style="width:60px"></td><td>自发自用，余电上网</td></tr>
+   <tr><td>工艺能效改造（变频/保温/照明）</td><td class="num"><input id="05-m7" type="number" value="450" style="width:80px"></td><td class="num"><input id="05-c7" type="number" value="60" style="width:80px"></td><td class="num"><input id="05-l7" type="number" value="6" style="width:60px"></td><td>见效快，单项减排小</td></tr>
+  </tbody></table></div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="05-btn-run">生成减排路径</button>
+    <button class="btn-ghost" id="05-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="05-btn-export">导出 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>测算结果</h2>
+  <div class="kpis" id="05-kpis"></div>
+  <div id="05-res"></div>
+  <canvas id="05-chart"></canvas>
+  <div class="legend"><span><span class="sw" style="background:#1e8e5a"></span>低于碳价（优选）</span><span><span class="sw" style="background:#c94040"></span>高于碳价（观望）</span></div>
+  <div id="05-table"></div>
+</section>
+<section class="card">
+  <h2>边际成本怎么算（避免被「总投入」吓住）</h2>
+  <div class="law"><b>公式：</b>边际减排成本（元/吨）= 年成本（万元）×10000 ÷ 年减排量（t）。若措施有寿命，用「年成本」而不是「一次性投资」做同口径比较；一次性投资可通过年化（÷寿命）折算。<br><b>读图方法：</b>从左到右按成本升序排列，柱子高度是成本，宽度是减排量。柱子低于碳价线的部分先做——这部分不仅减碳，还直接降低 CBAM 证书支出。<br><b>注意：</b>负成本措施（如运输方式切换）应优先锁定，但需确认交付时效与客户要求不被破坏。</div>
+</section>
+<div class="disclaim">重要声明：本页措施减排量与成本为示例值，实际值因工艺、区域电价、废铝价格与设备报价差异很大；减排量须按核算边界与因子口径核证后才可用于对外披露或 CBAM 实测值申报。</div></section>
+
+<section class="view" id="view-06" hidden><div class="view-head"><span class="vtag">AGENT 06 / 13 · <span class="lane lane-t">溯源</span> 完整度</span><h2>溯源链完整度核查 Agent</h2><p>溯源不是「有一张证书」，而是<b>每一段都能连上</b>：从矿到锭、从锭到材、从材到件、从件到柜，每一段都要有主体、有交易、有运输、有批次号。这里按节点计权重、按证据评级，输出「断在哪一段、该找谁补」。</p></div>
+<section class="card">
+  <h2>链条节点与证据等级（8 个节点）</h2>
+  <div class="hint">证据分：无=0；合同=1；合同+发票/运单=2；合同+发票+运单+批次号=3；上述+第三方审计/地块坐标=4。</div>
+  <div id="06-nodes"></div>
+  <div class="param-grid" style="margin-top:10px">
+    <div class="pg-item"><label>可追溯批次占比（%）</label><input id="06-batch" type="number" value="64"></div>
+    <div class="pg-item"><label>上游配合度</label><select id="06-coop"><option>高</option><option selected>中</option><option>低</option></select></div>
+    <div class="pg-item"><label>距客户审核（天）</label><input id="06-days" type="number" value="90"></div>
+  </div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="06-btn-run">计算完整度</button>
+    <button class="btn-ghost" id="06-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="06-btn-export">导出 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>核查结果</h2>
+  <div class="kpis" id="06-kpis"></div>
+  <div id="06-res"></div>
+  <canvas id="06-chart"></canvas>
+  <div id="06-table"></div>
+</section>
+<section class="card">
+  <h2>补证优先级规则</h2>
+  <div class="law"><b>排序 = 缺口分（权重×(4−证据分)）÷ 补证难度。</b>先补「权重大、证据差、但一张合同就能解决」的节点，再处理需要第三方审计的硬骨头。<br><b>三个断点高发区：</b>① 冶炼环节（贸易商层层转手，实际冶炼厂说不清）；② 再生铝来源（废料来源分散，缺批次与来源声明）；③ 表面处理与外协（小作坊无合同、无运单）。<br><b>硬要求：</b>EUDR 类法规要地块坐标，普通工业品溯源要「主体—交易—运输—批次」四件套；缺任何一件，都只能算「部分可追溯」。</div>
+</section>
+<div class="disclaim">重要声明：本页节点与权重为示例；真实溯源须以合同、发票、运单、批次记录与第三方审计为准；不得以「供应商承诺函」替代交易凭证，不得虚构地块坐标或批次号。</div></section>
+
+<section class="view" id="view-07" hidden><div class="view-head"><span class="vtag">AGENT 07 / 13 · <span class="lane lane-t">溯源</span> 尽调</span><h2>强迫劳动与供应链尽调 Agent</h2><p>做两件事：<b>先看风险在哪</b>（地区 × 行业 × 层级的风险热力），<b>再看你手里有什么</b>（UFLPA 扣留应对五要素 + CSDDD 六步尽调）。风险高不可怕，可怕的是风险高且无证据——那在扣留或客户审核时没有任何辩解空间。</p></div>
+<section class="card">
+  <h2>供应链位置</h2>
+  <div class="param-grid">
+    <div class="pg-item"><label>原料/加工来源地区</label><select id="07-reg"><option>中国新疆</option><option selected>中国其他地区</option><option>东南亚</option><option>南亚</option><option>非洲</option></select></div>
+    <div class="pg-item"><label>行业</label><select id="07-ind"><option selected>铝/有色金属</option><option>光伏</option><option>纺织服装</option><option>电子</option><option>农产品</option></select></div>
+    <div class="pg-item"><label>供应链层级</label><select id="07-tier"><option>Tier 1</option><option selected>Tier 2</option><option>Tier 3</option></select></div>
+    <div class="pg-item"><label>主要市场</label><select id="07-mkt"><option selected>美国（UFLPA）</option><option>欧盟（CSDDD）</option><option>两者都要</option></select></div>
+  </div>
+  <h3 class="sm">缓解措施（勾选 = 已落实且有证据）</h3>
+  <div id="07-mitigants"></div>
+  <h3 class="sm">UFLPA 扣留应对五要素（勾选 = 已有可提交证据）</h3>
+  <div id="07-five"></div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="07-btn-run">评估风险与就绪度</button>
+    <button class="btn-ghost" id="07-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="07-btn-export">导出 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>评估结果</h2>
+  <div class="kpis" id="07-kpis"></div>
+  <div id="07-res"></div>
+  <canvas id="07-chart"></canvas>
+  <h3 class="sm">风险热力（示例口径：分数越高风险越大）</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>地区</th><th>铝/有色</th><th>光伏</th><th>纺织</th><th>电子</th><th>农产品</th></tr></thead><tbody>
+   <tr><td>中国新疆</td><td><span class="heat h4">95</span></td><td><span class="heat h4">92</span></td><td><span class="heat h4">90</span></td><td><span class="heat h3">80</span></td><td><span class="heat h4">88</span></td></tr>
+   <tr><td>中国其他地区</td><td><span class="heat h2">35</span></td><td><span class="heat h2">32</span></td><td><span class="heat h3">55</span></td><td><span class="heat h1">25</span></td><td><span class="heat h1">22</span></td></tr>
+   <tr><td>东南亚</td><td><span class="heat h2">40</span></td><td><span class="heat h3">52</span></td><td><span class="heat h3">58</span></td><td><span class="heat h2">38</span></td><td><span class="heat h2">42</span></td></tr>
+   <tr><td>南亚</td><td><span class="heat h2">45</span></td><td><span class="heat h2">40</span></td><td><span class="heat h4">72</span></td><td><span class="heat h2">42</span></td><td><span class="heat h2">48</span></td></tr>
+   <tr><td>非洲</td><td><span class="heat h3">58</span></td><td><span class="heat h2">44</span></td><td><span class="heat h3">60</span></td><td><span class="heat h2">46</span></td><td><span class="heat h3">62</span></td></tr>
+  </tbody></table></div>
+  <div class="mini">注：热力分为演示口径，用于说明「风险不是按国家一刀切、而是按地区×行业×层级」；正式判断须依据权威清单、实地审计与专业机构意见。</div>
+</section>
+<section class="card">
+  <h2>CSDDD 六步尽调对齐</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>步骤</th><th>要做什么</th><th>本平台对应</th></tr></thead><tbody>
+   <tr><td>1 政策嵌入</td><td style="white-space:normal">把尽调写进供应商准则与采购流程</td><td>Agent 04 准入评分 + 合同条款</td></tr>
+   <tr><td>2 识别风险</td><td style="white-space:normal">按地区×行业×层级识别实际与潜在影响</td><td>本页风险热力 + Agent 06 链条</td></tr>
+   <tr><td>3 预防与缓解</td><td style="white-space:normal">整改计划、能力建设、合同约束</td><td>本页缓解措施清单</td></tr>
+   <tr><td>4 建立申诉机制</td><td style="white-space:normal">工人可用的匿名申诉渠道</td><td>缓解措施项 + 访谈记录</td></tr>
+   <tr><td>5 监测与沟通</td><td style="white-space:normal">定期复核、向客户与公众披露</td><td>Agent 12 披露与问卷</td></tr>
+   <tr><td>6 补救</td><td style="white-space:normal">已发生侵害的补救与赔偿</td><td>需法律与人力介入，平台仅提供记录框架</td></tr>
+  </tbody></table></div>
+</section>
+<div class="disclaim">重要声明：本页风险分为演示口径，不构成对任何地区、企业或个人的违法认定；强迫劳动认定须由主管机关或司法机关依法作出；企业应按规定开展尽职调查并保存证据，涉美进口被扣留时须由专业律师协助提交证据包。</div></section>
+
+<section class="view" id="view-08" hidden><div class="view-head"><span class="vtag">AGENT 08 / 13 · <span class="lane lane-t">溯源</span> 法规</span><h2>产品法规矩阵 Agent</h2><p>同一件货，可能同时命中碳（CBAM）、毁林（EUDR）、产品数字护照（DPP）、化学品（REACH）与包装法规。这里按「品类 × 市场」列出适用法规、生效状态、倒计时与必备文件，并且明确<b>谁承担责任</b>——进口商还是出口方。</p></div>
+<section class="card">
+  <h2>产品与市场</h2>
+  <div class="param-grid">
+    <div class="pg-item"><label>品类</label><select id="08-cat"><option value="alu" selected>铝型材/铝制品</option><option value="steel">钢铁结构件/紧固件</option><option value="wood">木质包装/木制品</option><option value="battery">电池/含电池产品</option><option value="textile">纺织/鞋类</option><option value="food">食品/农产品</option><option value="elec">电子电器</option></select></div>
+    <div class="pg-item"><label>目标市场</label><select id="08-mkt"><option value="eu" selected>欧盟</option><option value="us">美国</option><option value="uk">英国</option><option value="all">欧盟+美国+英国</option></select></div>
+    <div class="pg-item"><label>是否含木质包装</label><select id="08-wood"><option value="1" selected>是（ISPM15 托盘）</option><option value="0">否</option></select></div>
+    <div class="pg-item"><label>是否含电池</label><select id="08-batt"><option value="0" selected>否</option><option value="1">是</option></select></div>
+    <div class="pg-item"><label>年出口额（万欧元）</label><input id="08-amt" type="number" value="420"></div>
+    <div class="pg-item"><label>基准日（用于倒计时）</label><input id="08-today" type="date" value="2026-12-17"></div>
+  </div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="08-btn-run">生成法规矩阵</button>
+    <button class="btn-ghost" id="08-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="08-btn-export">导出 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>矩阵结果</h2>
+  <div class="kpis" id="08-kpis"></div>
+  <div id="08-res"></div>
+  <canvas id="08-chart"></canvas>
+  <div id="08-table"></div>
+</section>
+<section class="card">
+  <h2>容易踩的四个坑</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>坑</th><th>后果</th><th>怎么避</th></tr></thead><tbody>
+   <tr><td style="white-space:normal">按旧产品清单报关</td><td style="white-space:normal">EUDR 附件清单已更新（移出/新增/豁免），旧 CN 编码可能直接被扣</td><td style="white-space:normal">每次报关前用最新授权法规核对 CN 编码与文档代码</td></tr>
+   <tr><td style="white-space:normal">把「证书」当合规</td><td style="white-space:normal">EUDR 没有可购买的「合规证书」，只有经营者自己的 DDS 与证据</td><td style="white-space:normal">建立自己的尽调档案，不接受「包过服务」</td></tr>
+   <tr><td style="white-space:normal">只算直接排放</td><td style="white-space:normal">CBAM 铝等产品间接排放可能计入，少报会被补缴并影响信用</td><td style="white-space:normal">用 Agent 03 先把直接/间接拆清</td></tr>
+   <tr><td style="white-space:normal">忽略包装与电池</td><td style="white-space:normal">木质包装、电池护照有独立义务，与主产品法规并行</td><td style="white-space:normal">把包装与电池作为独立 SKU 纳入矩阵</td></tr>
+  </tbody></table></div>
+</section>
+<div class="disclaim">重要声明：本页法规条目、适用日期与必备文件为演示整理，法规文本与授权法规持续更新（如 EUDR 产品清单、CBAM 下游扩容、CSDDD 简化方案），正式合规须以欧盟官方公报、主管机关指引与专业顾问意见为准。</div></section>
+<section class="view" id="view-09" hidden><div class="view-head"><span class="vtag">AGENT 09 / 13 · <span class="lane lane-g">地缘</span> 筛查</span><h2>制裁与出口管制筛查 Agent</h2><p>筛查不是查一次就完事，而是<b>每一笔交易、每一个交易对手、每一个中间方</b>都要留痕。这里对「对手名称、国家、最终用户、船东/船旗、港口、货描/编码」逐项比对演示清单，给出命中、近似命中与处置建议——近似命中往往比命中更危险，因为它容易被业务当成「不是同一家」放过去。</p></div>
+<section class="card">
+  <h2>交易要素</h2>
+  <div class="param-grid">
+    <div class="pg-item"><label>交易对手名称</label><input id="09-name" value="Baltic Metal Trading OU"></div>
+    <div class="pg-item"><label>对手所在国家/地区</label><select id="09-cty"><option>俄罗斯</option><option>白俄罗斯</option><option>伊朗</option><option>朝鲜</option><option>叙利亚</option><option selected>中国</option><option>越南</option><option>土耳其</option><option>阿联酋</option><option>德国</option></select></div>
+    <div class="pg-item"><label>最终用户/最终用途</label><input id="09-end" value="建筑幕墙加工"></div>
+    <div class="pg-item"><label>货物描述</label><input id="09-goods" value="铝合金型材"></div>
+    <div class="pg-item"><label>HS / 双用途编码</label><select id="09-hs"><option value="7604" selected>7604 铝型材（民用）</option><option value="7616">7616 铝制品</option><option value="7601">7601 未锻轧铝</option><option value="8541">8541 半导体器件（双用途关注）</option><option value="8507">8507 锂电池（双用途关注）</option></select></div>
+    <div class="pg-item"><label>船东/承运人</label><input id="09-ship" value="Baltic Shipping Line"></div>
+    <div class="pg-item"><label>船旗</label><select id="09-flag"><option selected>利比里亚</option><option>巴拿马</option><option>马绍尔群岛</option><option>俄罗斯</option><option>伊朗</option><option>中国</option></select></div>
+    <div class="pg-item"><label>卸货港</label><input id="09-port" value="Rotterdam"></div>
+    <div class="pg-item"><label>收付款银行/路径</label><input id="09-bank" value="SEB / EUR 电汇"></div>
+    <div class="pg-item"><label>付款条件</label><select id="09-pay"><option>预付</option><option selected>信用证</option><option>赊销</option></select></div>
+  </div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="09-btn-run">执行筛查</button>
+    <button class="btn-ghost" id="09-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="09-btn-export">导出筛查留痕 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>筛查结果</h2>
+  <div class="kpis" id="09-kpis"></div>
+  <div id="09-res"></div>
+  <div id="09-table"></div>
+</section>
+<section class="card">
+  <h2>清单来源与更新（演示库，正式须订阅权威数据）</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>清单/规则</th><th>管什么</th><th>更新频率</th><th>本平台演示条目</th></tr></thead><tbody>
+   <tr><td>OFAC SDN / 50% 规则</td><td style="white-space:normal">美国制裁对象及被其 50% 以上持股的实体</td><td>频繁</td><td>3 条（航运、贸易、银行）</td></tr>
+   <tr><td>BIS Entity List / EAR</td><td style="white-space:normal">美国出口管制实体与双用途物项</td><td>频繁</td><td>2 条（电子、材料）</td></tr>
+   <tr><td>UFLPA 实体清单</td><td style="white-space:normal">涉疆强迫劳动推定扣留</td><td>不定期</td><td>1 条（纺织/铝）</td></tr>
+   <tr><td>EU 综合制裁 / 第 X 包</td><td style="white-space:normal">欧盟制裁名单与行业限制</td><td>不定期</td><td>2 条（金融、物流）</td></tr>
+   <tr><td>中国出口管制 / 反制清单</td><td style="white-space:normal">两用物项、稀土等出口许可</td><td>不定期</td><td>说明性条目</td></tr>
+  </tbody></table></div>
+  <div class="law"><b>筛查纪律：</b>① 交易前筛、交易中复查、名单更新后回溯；② 近似命中一律人工复核，不得业务自行判定「不是同一家」；③ 留痕要含筛查时间、清单版本、操作人、结论依据；④ 转运、换船、换单、第三方付款都是高风险变更，须重新筛查。</div>
+</section>
+<div class="disclaim">重要声明：本页清单为演示数据，不构成制裁或管制判定；正式筛查须使用权威清单（OFAC、BIS、EU 官方公报、中国出口管制信息平台）并保持版本可追溯；涉敏交易须取得专业法律意见，不得以本工具结果作为放行依据。</div></section>
+
+<section class="view" id="view-10" hidden><div class="view-head"><span class="vtag">AGENT 10 / 13 · <span class="lane lane-g">地缘</span> 成本</span><h2>关税与原产地测算 Agent</h2><p>「哪个市场便宜」不是看 MFN 税率，而是看<b>叠加后的落地税率</b>：MFN + 反倾销/反补贴 + 加征 + 原产地规则能否适用。这里比较「中国直出 / 自贸协定路径 / 第三国转口」三条路的落地成本，并把合规前提写在明面上——转口不是避税的免死金牌。</p></div>
+<section class="card">
+  <h2>交易参数</h2>
+  <div class="param-grid">
+    <div class="pg-item"><label>HS 归类（示例）</label><select id="10-hs"><option value="7604" selected>7604 铝型材</option><option value="7616">7616 铝制品</option><option value="7308">7308 钢铁结构件</option><option value="7318">7318 紧固件</option></select></div>
+    <div class="pg-item"><label>目的市场</label><select id="10-mkt"><option value="eu" selected>欧盟</option><option value="us">美国</option><option value="uk">英国</option></select></div>
+    <div class="pg-item"><label>FOB 单价（USD/吨）</label><input id="10-fob" type="number" value="2980"></div>
+    <div class="pg-item"><label>数量（吨）</label><input id="10-qty" type="number" value="1200"></div>
+    <div class="pg-item"><label>海运费（USD/吨）</label><input id="10-freight" type="number" value="120"></div>
+    <div class="pg-item"><label>保险与杂费（USD/吨）</label><input id="10-fee" type="number" value="35"></div>
+    <div class="pg-item"><label>MFN 税率（%）</label><input id="10-mfn" type="number" step="0.1" value="7.5"></div>
+    <div class="pg-item"><label>反倾销税（%）</label><input id="10-ad" type="number" step="0.1" value="21.2"></div>
+    <div class="pg-item"><label>反补贴税（%）</label><input id="10-cvd" type="number" step="0.1" value="8.6"></div>
+    <div class="pg-item"><label>加征/附加税（%）</label><input id="10-add" type="number" step="0.1" value="25"></div>
+    <div class="pg-item"><label>自贸协定优惠税率（%）</label><input id="10-pref" type="number" step="0.1" value="0"></div>
+    <div class="pg-item"><label>区域价值含量 RVC（%）</label><input id="10-rvc" type="number" value="48"></div>
+    <div class="pg-item"><label>RVC 门槛（%）</label><input id="10-rvcmin" type="number" value="55"></div>
+    <div class="pg-item"><label>汇率 USD→CNY</label><input id="10-fx" type="number" step="0.01" value="7.15"></div>
+  </div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="10-btn-run">测算三条路径</button>
+    <button class="btn-ghost" id="10-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="10-btn-export">导出 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>测算结果</h2>
+  <div class="kpis" id="10-kpis"></div>
+  <canvas id="10-chart"></canvas>
+  <div id="10-table"></div>
+  <div id="10-res"></div>
+</section>
+<section class="card">
+  <h2>原产地不是「换个包装」</h2>
+  <div class="law"><b>两条判定逻辑：</b>① <b>完全获得</b>——原料与生产全部在一国；② <b>实质性改变</b>——税则归类改变（CTH/CTSH）或区域价值含量（RVC）达标。铝型材常见争点是「锭从哪来、挤压在哪做、表面处理算不算实质性加工」。<br><b>第三国转口的真实风险：</b>原产地证书与实际加工不符，可能构成原产地欺诈，面临补税、罚款、列入黑名单；不是「税低」而是「代价高」。测算里把转口路径标红，是提醒不是推荐。<br><b>叠加顺序：</b>反倾销/反补贴通常按报关价计征，加征与 MFN 叠加，实际税负往往远高于直觉。</div>
+</section>
+<div class="disclaim">重要声明：本页税率为演示值，实际以目的国海关现行税则、反倾销/反补贴裁定与自贸协定原产地规则为准；HS 归类与原产地判定须由报关行/专业机构出具意见，企业不得自行「选择」归类或虚构原产地。</div></section>
+
+<section class="view" id="view-11" hidden><div class="view-head"><span class="vtag">AGENT 11 / 13 · <span class="lane lane-g">地缘</span> 韧性</span><h2>物流中断与韧性 Agent</h2><p>地缘风险落到业务上，最终是三个数：<b>晚几天、多多少钱、断几周</b>。这里用「库存天数 vs 延误天数」算交付缺口，用「单一来源占比 + 路径冗余」算韧性分，把「感觉风险大」变成可讨论的数字。</p></div>
+<section class="card">
+  <h2>物流与库存参数</h2>
+  <div class="param-grid">
+    <div class="pg-item"><label>主运输路径</label><select id="11-route"><option selected>中国—欧洲 海运（红海/苏伊士）</option><option>中国—欧洲 铁路</option><option>中国—美西 海运</option><option>中国—欧洲 空运</option></select></div>
+    <div class="pg-item"><label>月度货量（吨）</label><input id="11-vol" type="number" value="320"></div>
+    <div class="pg-item"><label>货值（USD/吨）</label><input id="11-val" type="number" value="3100"></div>
+    <div class="pg-item"><label>当前运输周期（天）</label><input id="11-cycle" type="number" value="38"></div>
+    <div class="pg-item"><label>现有库存可支撑（天）</label><input id="11-stock" type="number" value="12"></div>
+    <div class="pg-item"><label>最大单一来源占比（%）</label><input id="11-single" type="number" value="72"></div>
+    <div class="pg-item"><label>可用替代路径数</label><input id="11-alt" type="number" value="1"></div>
+    <div class="pg-item"><label>客户可接受延迟（天）</label><input id="11-tol" type="number" value="7"></div>
+    <div class="pg-item"><label>改道运费涨幅（%）</label><input id="11-up" type="number" value="28"></div>
+  </div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="11-btn-run">模拟三种情景</button>
+    <button class="btn-ghost" id="11-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="11-btn-export">导出 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>模拟结果</h2>
+  <div class="kpis" id="11-kpis"></div>
+  <div id="11-res"></div>
+  <canvas id="11-chart"></canvas>
+  <div id="11-table"></div>
+</section>
+<section class="card">
+  <h2>韧性四件套（比「多备库存」更有效）</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>手段</th><th>作用</th><th>代价</th><th>适用</th></tr></thead><tbody>
+   <tr><td>路径冗余</td><td style="white-space:normal">海运+铁路/空运并行，断一条走另一条</td><td style="white-space:normal">常态成本略高，需提前订舱</td><td style="white-space:normal">高货值、交期敏感</td></tr>
+   <tr><td>缓冲库存</td><td style="white-space:normal">把「延误天数 − 库存天数」压到 0</td><td style="white-space:normal">资金占用与仓储费</td><td style="white-space:normal">断供应损失远大于库存成本</td></tr>
+   <tr><td>双源采购</td><td style="white-space:normal">把单一来源占比降到 60% 以下</td><td style="white-space:normal">认证与质量一致性成本</td><td style="white-space:normal">关键件、单点产能</td></tr>
+   <tr><td>合同条款</td><td style="white-space:normal">不可抗力、延误赔偿、价格调整机制</td><td style="white-space:normal">谈判让步</td><td style="white-space:normal">长协订单</td></tr>
+  </tbody></table></div>
+</section>
+<div class="disclaim">重要声明：本页情景为假设模拟，运费涨幅、延误天数与库存数据均为示例；实际中断受航线、港口、保险与合同条款影响，须以货代实时信息与合同约定为准。</div></section>
+
+<section class="view" id="view-12" hidden><div class="view-head"><span class="vtag">AGENT 12 / 13 · <span class="lane lane-x">对外</span> 披露</span><h2>客户问卷与披露 Agent</h2><p>对外答复的第一原则：<b>只说自己有证据的话</b>。这里把客户 ESG 问卷 / CDP / CSRD 价值链问题映射到已有证据，分成「可答 / 部分可答 / 缺证据」，并为缺口生成统一话术——不是编答案，而是说清「正在补什么、什么时候给」。</p></div>
+<section class="card">
+  <h2>问卷场景</h2>
+  <div class="param-grid">
+    <div class="pg-item"><label>问卷类型</label><select id="12-type"><option selected>客户 ESG 供应商问卷</option><option>CDP 气候变化问卷</option><option>CSRD 价值链信息请求</option><option>海关/客户合规问询</option></select></div>
+    <div class="pg-item"><label>客户/机构</label><input id="12-who" value="北欧建筑系统客户"></div>
+    <div class="pg-item"><label>问题总数</label><input id="12-total" type="number" value="46"></div>
+    <div class="pg-item"><label>要求回复日</label><input id="12-due" type="date" value="2027-01-20"></div>
+  </div>
+  <h3 class="sm">已有证据（勾选 = 有可提交材料）</h3>
+  <div id="12-evid"></div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="12-btn-run">生成答复策略</button>
+    <button class="btn-ghost" id="12-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="12-btn-export">导出 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>答复策略</h2>
+  <div class="kpis" id="12-kpis"></div>
+  <div id="12-res"></div>
+  <div id="12-table"></div>
+</section>
+<section class="card">
+  <h2>对外表述边界（写进答复模板）</h2>
+  <div class="law"><b>可以说：</b>「本产品单位碳足迹按 ISO 14067 口径核算，边界为摇篮到大门，数据来源为 2026 年电费单与供应商 EPD，核算报告可应要求提供。」<br><b>不可以说：</b>「我们的产品是零碳的」「供应链不存在任何强迫劳动风险」「已完全符合 CBAM/EUDR」——除非有对应证据与适用范围，否则这类绝对化表述会成为日后被追责的把柄。<br><b>缺口话术：</b>「该项数据正在按 XX 方法补齐，预计 X 月 X 日前提供；在此期间如需临时口径，可先提供估算值与数据质量说明。」</div>
+</section>
+<div class="disclaim">重要声明：本页答复要点为模板与策略建议，不构成法律或披露意见；对外披露须经合规、法务与业务共同确认，确保与已提交的 CBAM/EUDR 申报、客户合同与公开报告口径一致。</div></section>
+<section class="view" id="view-13" hidden><div class="view-head"><span class="vtag">AGENT 13 / 13 · <span class="lane lane-c">底座</span> 供给层</span><h2>数据底座 Agent</h2><p>01-12 都在算数，但数从哪来？这一页把合规与供应链要用的数据拆成 <b>8 个域、40 个字段</b>，逐字段确认三件事：<b>口径</b>（什么单位、什么来源）、<b>系统落位</b>（SAP/MES/SRM 还是某个人的 Excel）、<b>建没建</b>（未建/部分/已建）。底座不是先买工具，而是先把这三件事定下来，否则智能体只能拿到一堆口径不一的表。</p></div>
+<section class="card">
+  <h2>字段级盘点（40 个字段 · 逐项选状态）</h2>
+  <div class="hint">状态口径：<b>未建</b>=没有或只在个人手里；<b>部分</b>=有但口径/完整性不达标；<b>已建</b>=有系统落位、口径明确、可批量取数。系统落位决定「数据出了门还管不管得住」。</div>
+  <div class="scroll-y"><table><thead><tr><th>数据域</th><th>字段</th><th>典型系统字段/来源</th><th>系统落位</th><th>状态</th></tr></thead><tbody id="13-fields"></tbody></table></div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn-primary" id="13-btn-run">测算底座就绪度</button>
+    <button class="btn-ghost" id="13-btn-reset">恢复默认</button>
+    <button class="btn-ghost" id="13-btn-export">导出字段清单 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>就绪度与缺口</h2>
+  <div class="kpis" id="13-kpis"></div>
+  <div id="13-res"></div>
+  <canvas id="13-chart"></canvas>
+  <div id="13-table"></div>
+</section>
+<section class="card">
+  <h2>数据底座四条标准（缺一条就不算底座）</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>标准</th><th>具体要求</th><th>常见伪底座</th></tr></thead><tbody>
+   <tr><td>口径唯一</td><td style="white-space:normal">同一字段全公司只有一个定义（单位、边界、含不含辅料/运输），变更须版本化</td><td style="white-space:normal">财务一套碳数据、EHS 一套、工厂又一套，问卷来时现拼</td></tr>
+   <tr><td>系统落位</td><td style="white-space:normal">能说清字段在哪张表/哪个字段，或至少在一个受控系统里，有读写权限与审计</td><td style="white-space:normal">关键数据在某人电脑的 Excel，人员变动即丢失</td></tr>
+   <tr><td>责任到人</td><td style="white-space:normal">每个字段有数据 owner 与更新时间，缺数时有明确的「找谁」</td><td style="white-space:normal">「采购那边有」「问工厂」，没有名字与时限</td></tr>
+   <tr><td>可核验</td><td style="white-space:normal">关键字段能追到原始凭证（发票、运单、批次、审计报告），并保留版本</td><td style="white-space:normal">只有汇总数，追不到单据；改过数但没有留痕</td></tr>
+  </tbody></table></div>
+  <div class="law"><b>为什么先做这 40 个字段：</b>01-12 的每个测算都依赖其中一部分——没有净重与 CN 编码，02 算不了；没有分表电耗，03 只能估；没有冶炼节点与批次，06 断在源头；没有清单版本与筛查记录，09 的「放行」无法留痕。先把字段打通，智能体才有稳定的输入。</div>
+</section>
+<div class="disclaim">重要声明：本页字段、系统落位与就绪度为演示口径，用于梳理数据供给关系，不代表任何具体企业的系统现状；正式梳理须由业务、IT 与数据治理共同确认，涉及个人信息与商业敏感数据须按分级分类管理，不得越权取数。</div></section>
+<section class="ai-card" id="aiCard">
+  <div class="ai-head" id="aiHead"><span>AI 助手对话（跟随当前 Agent · 自备 API Key，联网可用）</span><span class="chev" id="aiChev">展开</span></div>
+  <div class="ai-body" id="aiBody" hidden>
+    <div class="ai-msgs" id="aiMsgs"></div>
+    <div class="ai-input-row">
+      <textarea id="aiInput" rows="2" placeholder="输入问题，例如：这批铝型材要过北欧客户审核，先补哪项证据最划算？"></textarea>
+      <button class="btn-primary" id="aiSendBtn">发送</button>
+    </div>
+    <div class="ai-links">
+      <span class="ai-set-toggle" id="aiSetToggle">接口设置（OpenAI 兼容 · Key 仅存本机）</span>
+      <span class="ai-set-toggle" id="aiCopyPrompt">复制当前Agent提示词</span>
+    </div>
+    <div class="ai-settings" id="aiSettings" hidden>
+      <label>服务商预设<select id="aiPreset"></select></label>
+      <label>接口地址 Base URL<input id="aiBase" placeholder="https://.../v1/"></label>
+      <label>模型名称<input id="aiModel" placeholder="model-name"></label>
+      <label class="full">API Key<input id="aiKey" type="password" placeholder="sk-...（仅存本机）"></label>
+      <button class="btn-primary" id="aiSave">保存设置</button>
+      <div class="ai-note">Key 仅保存在本机浏览器 localStorage，不会随页面数据上传。若调用报跨域(CORS)错误，请更换支持网页直连的服务商，或填写自建中转地址。AI输出仅供参考，不构成法律、税务、海关归类或认证意见；法规适用日期、税率与碳价以官方现行标准为准。涉客户问卷、供应商名单等敏感信息，请先脱敏再输入。</div>
+    </div>
+  </div>
+</section>
+<footer>ESG·碳（CBAM）× 溯源合规 × 地缘风险 多重智能体平台（13 Agents 集成版）<br>本平台输出为内部管理与沟通参考，不构成法律、税务、海关归类或认证结论；碳价、税率、风险指数与法规条目均为演示值，以官方与专业机构现行口径为准</footer>
+</div>
+<script>function el(id){return document.getElementById(id);}
+function fmt(n,d){d=(d==null)?0:d;if(!isFinite(n))return '-';return Number(n).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+function csvDownload(name,rows){var s='\uFEFF'+rows.map(function(r){return r.map(function(c){c=String((c==null)?'':c);return /[",\r\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',')}).join('\r\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
+function copyText(t){function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('已复制到剪贴板');}catch(e){alert('复制失败，请手动选择复制');}ta.remove();}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('已复制到剪贴板');},fb);}else fb();}
+function cv(id){var c=el(id);var r=window.devicePixelRatio||1;var w=c.clientWidth||640,h=c.clientHeight||280;c.width=w*r;c.height=h*r;var g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return{g:g,w:w,h:h};}
+function niceMax(v){if(v<=0)return 1;var p=Math.pow(10,Math.floor(Math.log10(v)));var m=v/p;if(m<=1)return p;if(m<=2)return 2*p;if(m<=2.5)return 2.5*p;if(m<=5)return 5*p;return 10*p;}
+function badge(txt,cls){return '<span class="badge '+cls+'">'+txt+'</span>';}
+function renderKpis(list){return list.map(function(k){return '<div class="kpi '+(k.cls||'')+'"><div class="k-label">'+k.label+'</div><div class="k-val">'+k.val+'</div>'+(k.sub?'<div class="k-sub">'+k.sub+'</div>':'')+'</div>';}).join('');}
+function fmtD(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd;}
+function ddiff(a,b){return Math.round((b-a)/86400000);}
+function addDaysD(d,n){var t=new Date(d.getTime());t.setDate(t.getDate()+n);return t;}
+function addYearsD(d,n){var t=new Date(d.getTime());t.setFullYear(t.getFullYear()+n);return t;}
+function addMonthsD(d,n){var t=new Date(d.getTime());t.setMonth(t.getMonth()+n);return t;}
+function toDate(s){return new Date(s+'T00:00:00');}
+/* ===== SPA 运行时 ===== */
+var SPA_RUNTIME={},SPA_ACTIVE='home';
+var SPA_TITLES={"01": "合规总控台 Agent", "02": "CBAM碳成本测算 Agent", "03": "产品碳足迹核算 Agent", "04": "供应商ESG尽调评分 Agent", "05": "减排路径与MACC Agent", "06": "溯源链完整度核查 Agent", "07": "强迫劳动与供应链尽调 Agent", "08": "产品法规矩阵 Agent", "09": "制裁与出口管制筛查 Agent", "10": "关税与原产地测算 Agent", "11": "物流中断与韧性 Agent", "12": "客户问卷与披露 Agent", "13": "数据底座 Agent"};
+/* ===== AI 对话模块（全局共享，跟随当前Agent） ===== */
+var AI_PRESETS={
+ gemini:{label:'Google Gemini（OpenAI兼容端点）',base:'https://generativelanguage.googleapis.com/v1beta/openai/',model:'gemini-2.5-flash'},
+ deepseek:{label:'DeepSeek',base:'https://api.deepseek.com/v1/',model:'deepseek-chat'},
+ kimi:{label:'Kimi（月之暗面）',base:'https://api.moonshot.cn/v1/',model:'moonshot-v1-8k'},
+ zhipu:{label:'智谱GLM',base:'https://open.bigmodel.cn/api/paas/v4/',model:'glm-4-flash'},
+ qwen:{label:'通义千问（阿里云百炼）',base:'https://dashscope.aliyuncs.com/compatible-mode/v1/',model:'qwen-plus'},
+ custom:{label:'自定义（OpenAI兼容接口）',base:'',model:''}
+};
+var AI_SYS_PROMPT='你是ESG·碳、溯源合规、地缘风险多重智能体平台的导览助手。';
+var aiCfg=null;try{aiCfg=JSON.parse(localStorage.getItem('esgcomp_ai_cfg')||'null');}catch(e){}
+if(!aiCfg||!aiCfg.base){var p0=AI_PRESETS.gemini;aiCfg={preset:'gemini',base:p0.base,model:p0.model,key:''};}
+var aiHistory=[];
+function aiSaveCfg(){try{localStorage.setItem('esgcomp_ai_cfg',JSON.stringify(aiCfg));}catch(e){}}
+function aiPush(role,text){var d=document.createElement('div');d.className='msg '+(role==='user'?'user':'bot');d.textContent=text;el('aiMsgs').appendChild(d);el('aiMsgs').scrollTop=el('aiMsgs').scrollHeight;return d;}
+function aiToggle(){var b=el('aiBody');b.hidden=!b.hidden;el('aiChev').textContent=b.hidden?'展开':'收起';}
+function aiSetToggle(){el('aiSettings').hidden=!el('aiSettings').hidden;}
+function aiFillForm(){el('aiPreset').value=aiCfg.preset||'gemini';el('aiBase').value=aiCfg.base;el('aiModel').value=aiCfg.model;el('aiKey').value=aiCfg.key||'';}
+function aiActiveCtx(){var a=SPA_ACTIVE;return (a&&SPA_RUNTIME[a]&&SPA_RUNTIME[a].ctx)?SPA_RUNTIME[a].ctx():'（当前为总览页，尚未运行具体分析）';}
+function aiActivePrompt(){var a=SPA_ACTIVE;return (a&&SPA_RUNTIME[a]&&SPA_RUNTIME[a].prompt)?SPA_RUNTIME[a].prompt:AI_SYS_PROMPT;}
+async function aiSend(){
+ var q=el('aiInput').value.trim();if(!q)return;
+ if(!aiCfg.key){aiPush('bot','请先点开「接口设置」，填入 API Key 并保存，即可与 AI 助手对话（Key 仅保存在本机）。');el('aiSettings').hidden=false;return;}
+ aiPush('user',q);el('aiInput').value='';aiHistory.push({role:'user',content:q});
+ var m=aiPush('bot','思考中…');
+ try{
+  var base=aiCfg.base.replace(/\/*$/,'/');
+  var res=await fetch(base+'chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+aiCfg.key},body:JSON.stringify({model:aiCfg.model,temperature:0.4,messages:[{role:'system',content:aiActivePrompt()+'\n\n【页面当前上下文】\n'+aiActiveCtx()}].concat(aiHistory.slice(-10))})});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  var data=await res.json();
+  var ans=(data&&data.choices&&data.choices[0]&&data.choices[0].message)?data.choices[0].message.content:'（空回复）';
+  m.textContent=String(ans).trim()||'（空回复）';aiHistory.push({role:'assistant',content:String(ans)});
+ }catch(e){
+  m.className='msg bot err';
+  m.textContent='调用失败：'+e.message+'\n常见原因：① API Key 未填或不正确；② 模型名不正确；③ 浏览器跨域(CORS)限制——请更换支持网页直连的服务商，或在「接口设置」填写自建中转地址。';
+ }
+}
+function spaShow(id){
+ var views=document.querySelectorAll('.view');
+ for(var i=0;i<views.length;i++)views[i].hidden=(views[i].id!=='view-'+id);
+ var btns=document.querySelectorAll('.navbtn');
+ for(i=0;i<btns.length;i++){if(btns[i].getAttribute('data-view')===id)btns[i].classList.add('active');else btns[i].classList.remove('active');}
+ SPA_ACTIVE=id;aiHistory=[];
+ el('aiMsgs').innerHTML='';
+ if(id==='home'){
+  AI_SYS_PROMPT='你是「ESG·碳（CBAM）× 溯源合规 × 地缘风险」多重智能体平台的导览助手。平台包含12个Agent：合规总控台、CBAM碳成本测算、产品碳足迹核算、供应商ESG尽调评分、减排路径与MACC、溯源链完整度核查、强迫劳动与供应链尽调、产品法规矩阵、制裁与出口管制筛查、关税与原产地测算、物流中断与韧性、客户问卷与披露、数据底座（字段级数据供给：口径/落位/责任人/就绪度）。三条线各跑各的，最后在总控台合成「放行/条件放行/阻断」一个结论。请引导用户选对Agent、说明上下游数据如何衔接；碳价、税率、风险指数与法规条目均为演示值，以官方与专业机构现行口径为准；不承诺放行、不做出法律结论、不编造证据。';
+  aiPush('bot','您好，欢迎使用「ESG·碳 × 溯源合规 × 地缘风险」多重智能体平台（13个Agent）。建议先跑 Agent 01 看清裁决逻辑，再按需进入碳、溯源、地缘三条线。每个Agent可离线完成测算并导出CSV；「复制当前Agent提示词」可接入任意大模型平台。重要提醒：内置碳价、税率、风险指数均为演示值，不承诺放行，不构成法律意见；重大申报与归类以官方和专业机构结论为准。');
+ }else{
+  AI_SYS_PROMPT=aiActivePrompt();
+  aiPush('bot','您已进入「'+(SPA_TITLES[id]||id)+'」。页面可离线完成测算、评分与缺口定位，AI助手会携带当前页面上下文回答问题（需先在「接口设置」填入API Key）。回答前请确认数据口径与法规版本；「复制当前Agent提示词」可把本Agent的系统提示词一键复制到任意大模型平台。');
+  if(SPA_RUNTIME[id]&&SPA_RUNTIME[id].run){try{SPA_RUNTIME[id].run();}catch(e){console.error(e);}}
+ }
+ try{window.scrollTo(0,0);}catch(e){}
+ if(history.replaceState)history.replaceState(null,'','#'+id);
+}
+document.addEventListener('DOMContentLoaded',function(){
+ document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('[data-view]'):null;
+  if(t&&t.getAttribute('data-view'))spaShow(t.getAttribute('data-view'));
+ });
+ el('aiHead').onclick=aiToggle;el('aiSetToggle').onclick=aiSetToggle;
+ el('aiSendBtn').onclick=aiSend;
+ el('aiInput').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiSend();}});
+ el('aiCopyPrompt').onclick=function(){
+  var t=aiActivePrompt();
+  function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('当前Agent提示词已复制到剪贴板');}catch(e){alert('复制失败，请手动复制');}ta.remove();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('当前Agent提示词已复制到剪贴板');},fb);}else fb();
+ };
+ var sel=el('aiPreset');sel.innerHTML=Object.keys(AI_PRESETS).map(function(k){return '<option value="'+k+'">'+AI_PRESETS[k].label+'</option>';}).join('');
+ sel.onchange=function(){var p=AI_PRESETS[this.value];if(p){el('aiBase').value=p.base;el('aiModel').value=p.model;}};
+ el('aiSave').onclick=function(){aiCfg={preset:el('aiPreset').value,base:el('aiBase').value.trim(),model:el('aiModel').value.trim(),key:el('aiKey').value.trim()};aiSaveCfg();aiPush('bot','接口设置已保存到本机浏览器。');el('aiSettings').hidden=true;};
+ aiFillForm();
+ var h=(location.hash||'').replace('#','');
+ if(h&&h!=='home'&&document.getElementById('view-'+h))spaShow(h);else spaShow('home');
+});</script>
+<script>(function(){
+var PF='01-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+function num(id,d){var v=+el(id).value;return isFinite(v)?v:(d==null?0:d);}
+var RED=[
+ {k:'abs1',t:'交易对手命中制裁名单（SDN/Entity List/EU 制裁）',type:'abs',own:'合规/法务',days:0,fix:'立即暂停交易，做法律路径评估与主管机关沟通；不得由业务自行放行'},
+ {k:'abs2',t:'供应商存在强迫劳动实证或被 CBP 扣留记录',type:'abs',own:'法务/人力',days:0,fix:'暂停相关批次交付，启动补救与证据核查；按 UFLPA/CSDDD 走法律程序'},
+ {k:'abs3',t:'发现原产地/批次/检测报告存在伪造或重大不一致',type:'abs',own:'合规/关务',days:0,fix:'停止申报，撤回已提交文件，评估主动披露与整改方案'},
+ {k:'c1',t:'CBAM 排放仅有默认值，未取得实测值',type:'ctrl',own:'EHS/能源',days:90,fix:'建立分表计量与活动数据台账，按核算规则出具实测报告并核证'},
+ {k:'c2',t:'溯源断在冶炼环节（无法指认实际冶炼厂）',type:'ctrl',own:'采购',days:120,fix:'要求上游出具冶炼厂证明与交易凭证，必要时更换供应商'},
+ {k:'c3',t:'关键供应商 ESG 评级为 D（红旗或折算分<55）',type:'ctrl',own:'采购/ESG',days:60,fix:'暂停新增份额，限期整改并复核；关键件启动备选供应商'},
+ {k:'c4',t:'EUDR 无 DDS 或原料地块坐标缺失',type:'ctrl',own:'合规',days:30,fix:'按最新产品清单核对 CN 编码，补齐地块坐标与尽职调查声明'},
+ {k:'c5',t:'UFLPA 五要素证据包不完整',type:'ctrl',own:'法务',days:60,fix:'按五要素补齐供应链追溯、审计、招聘合规、访谈与承诺文件'},
+ {k:'c6',t:'单一来源占比 >70%，无合格备选',type:'ctrl',own:'供应链',days:90,fix:'开发第二来源并完成认证；建立缓冲库存与合同保障条款'},
+ {k:'c7',t:'客户要求的第三方审计/认证尚未完成',type:'ctrl',own:'QA',days:45,fix:'锁定审核机构与排期，先提交差距自评与整改计划'},
+ {k:'c8',t:'RVC 未达门槛却按自贸协定优惠税率申报',type:'ctrl',own:'关务',days:30,fix:'改按适用税率申报或调整采购结构使 RVC 达标，保留测算底稿'}
+];
+function renderRed(){
+ el('redlines').innerHTML=RED.map(function(r,i){
+  return '<label class="chk"><input type="checkbox" id="'+PF+'r-'+r.k+'" data-type="'+r.type+'"'+(r.k==='c1'||r.k==='c2'?' checked':'')+'><span>'+(r.type==='abs'?'<span class="badge b-red">绝对红线</span> ':'<span class="badge b-gold">可控红线</span> ')+r.t+'</span></label>';
+ }).join('');
+}
+function run(){
+ var order=el('order').value||'（未命名订单）',mkt=el('mkt').value,amt=num('amt'),due=el('due').value;
+ var s1=clamp(num('s1'),0,100),s2=clamp(num('s2'),0,100),s3=clamp(num('s3'),0,100);
+ var w1=Math.max(0,num('w1')),w2=Math.max(0,num('w2')),w3=Math.max(0,num('w3'));
+ var ws=w1+w2+w3;if(ws<=0){ws=1;w1=w2=w3=1/3;}
+ var score=Math.round((s1*w1+s2*w2+s3*w3)/ws);
+ var absHit=[],ctrlHit=[];
+ RED.forEach(function(r){var b=el('r-'+r.k);if(b&&b.checked){(r.type==='abs'?absHit:ctrlHit).push(r);}});
+ var concl,cls,desc;
+ if(absHit.length>0||ctrlHit.length>=3){concl='阻断';cls='b-red';desc='暂停签约与交付。解除条件：'+((absHit.length?absHit:[{fix:'可控红线需压到 2 项以内'}]).map(function(r){return r.fix;}).join('；'))+'。解除前不得对外出具合规声明。';}
+ else if(score>=75&&ctrlHit.length===0){concl='放行';cls='b-green';desc='可签约、可报关、可出具合规声明（声明范围限于已有证据，不含未核证事项）。建议保留本页裁决记录作为董事会/客户答复依据。';}
+ else if(score<60&&ctrlHit.length===0){concl='条件放行';cls='b-gold';desc='分数偏低（<60）但无红线：先做前置补强（碳数据、溯源层级、地缘备选），补强完成并复评 ≥60 后方可签约。';}
+ else{concl='条件放行';cls='b-gold';desc='可推进谈判与备货，但不许出货/交付。须逐项关闭下列 '+ctrlHit.length+' 项条件，关闭后复评转为放行。';}
+ var maxDays=0;ctrlHit.forEach(function(r){maxDays=Math.max(maxDays,r.days);});
+ el('kpis').innerHTML=renderKpis([
+  {label:'加权综合分',val:score+' 分',cls:score>=75?'ok':(score>=60?'gold':'bad'),sub:'碳'+w1+'/溯源'+w2+'/地缘'+w3+' 归一加权'},
+  {label:'裁决结论',val:badge(concl,cls),sub:absHit.length?'存在绝对红线，优先处理':'红线数 '+absHit.length+' 绝对 / '+ctrlHit.length+' 可控'},
+  {label:'证据缺口（条件项）',val:ctrlHit.length+' 项',cls:ctrlHit.length>=3?'bad':(ctrlHit.length?'gold':'ok'),sub:'关闭最长约 '+maxDays+' 天'},
+  {label:'订单规模',val:fmt(amt,0)+' 万欧元',sub:'目标市场 '+mkt+(due?' · 交付 '+due:'')}
+ ]);
+ var badgeTxt=absHit.length?'<div class="law"><b>绝对红线说明：</b>'+absHit.map(function(r){return r.t+'（责任：'+r.own+'）';}).join('；')+'。<br>绝对红线不做加权平均——它是法律事实，不是风险偏好。</div>':'';
+ var cond=ctrlHit.length?('<div class="tbl-wrap"><table><thead><tr><th>关闭条件</th><th>责任</th><th class="num">时限(天)</th><th>动作</th></tr></thead><tbody>'+ctrlHit.map(function(r){return '<tr><td style="white-space:normal">'+r.t+'</td><td>'+r.own+'</td><td class="num">'+r.days+'</td><td style="white-space:normal">'+r.fix+'</td></tr>';}).join('')+'</tbody></table></div>'):'<div class="law"><b>无未关闭条件。</b>仍建议在合同中写明合规声明范围与数据口径版本。</div>';
+ el('res').innerHTML='<div class="law"><b>结论：'+concl+'。</b>'+desc+'</div>'+badgeTxt+cond+
+  '<div class="tbl-wrap"><table><thead><tr><th>线</th><th class="num">得分</th><th class="num">权重</th><th class="num">加权贡献</th><th>解读</th></tr></thead><tbody>'+
+  '<tr><td>碳（CBAM/PCF/减排）</td><td class="num">'+s1+'</td><td class="num">'+w1+'</td><td class="num">'+(s1*w1/ws).toFixed(1)+'</td><td>'+(s1>=75?'数据与减排路径可用':(s1>=60?'可报但缺实测/核证':'默认值与缺口偏多，先补数据'))+'</td></tr>'+
+  '<tr><td>溯源（完整度/尽调/法规）</td><td class="num">'+s2+'</td><td class="num">'+w2+'</td><td class="num">'+(s2*w2/ws).toFixed(1)+'</td><td>'+(s2>=75?'链条可指认到关键节点':(s2>=60?'存在断点，可补':'断点多，风险集中在冶炼/原料'))+'</td></tr>'+
+  '<tr><td>地缘（管制/关税/韧性）</td><td class="num">'+s3+'</td><td class="num">'+w3+'</td><td class="num">'+(s3*w3/ws).toFixed(1)+'</td><td>'+(s3>=75?'无重大管制与单一来源风险':(s3>=60?'存在路径或来源集中':'高暴露，需备选路径'))+'</td></tr>'+
+  '<tr class="hl"><td><b>综合</b></td><td></td><td class="num"><b>'+ws+'</b></td><td class="num"><b>'+score+'</b></td><td>红线优先于分数</td></tr></tbody></table></div>';
+ draw(s1,s2,s3);
+ RTX.ctx='合规总控台：订单「'+order+'」，市场'+mkt+'，金额'+amt+'万欧元；三线得分 碳'+s1+'/溯源'+s2+'/地缘'+s3+'，加权综合'+score+'；绝对红线'+absHit.length+'项、可控红线'+ctrlHit.length+'项；裁决「'+concl+'」。条件项：'+(ctrlHit.map(function(r){return r.t;}).join('；')||'无')+'。';
+ RTX.exp={name:'合规总控台-裁决.csv',rows:[['订单',order],['市场',mkt],['金额万欧元',amt],['碳线',s1],['溯源线',s2],['地缘线',s3],['权重',w1+'/'+w2+'/'+w3],['综合分',score],['结论',concl],['绝对红线',absHit.length],['可控红线',ctrlHit.length]].concat([['','']]).concat(ctrlHit.map(function(r){return ['条件',r.t,r.own,r.days+'天',r.fix];}))};
+}
+function draw(a,b,c){
+ var o=cv(PF+'chart'),g=o.g,w=o.w,h=o.h,pad=36,bw=Math.min(90,(w-pad*2)/5);
+ var max=100,base=h-30;
+ g.strokeStyle='#dfe7f0';g.beginPath();g.moveTo(pad,base);g.lineTo(w-10,base);g.stroke();
+ g.strokeStyle='#1e8e5a';g.setLineDash([4,3]);g.beginPath();g.moveTo(pad,base-(75/max)*(base-20));g.lineTo(w-10,base-(75/max)*(base-20));g.stroke();
+ g.strokeStyle='#c94040';g.beginPath();g.moveTo(pad,base-(60/max)*(base-20));g.lineTo(w-10,base-(60/max)*(base-20));g.stroke();g.setLineDash([]);
+ var data=[['碳',a,'#0b5fa5'],['溯源',b,'#b8860b'],['地缘',c,'#1e8e5a']];
+ data.forEach(function(d,i){
+  var x=pad+40+i*((w-pad*2-80)/3),hh=(d[1]/max)*(base-20);
+  g.fillStyle=d[2];g.fillRect(x,base-hh,bw,hh);
+  g.fillStyle='#1b2437';g.font='bold 13px sans-serif';g.textAlign='center';g.fillText(d[1],x+bw/2,base-hh-6);
+  g.fillStyle='#5e6b84';g.font='12px sans-serif';g.fillText(d[0],x+bw/2,base+18);
+ });
+}
+function reset(){
+ el('order').value='北欧客户铝型材年度框架单';el('mkt').value='欧盟';el('amt').value=420;el('due').value='2027-03-31';
+ el('s1').value=62;el('s2').value=55;el('s3').value=71;el('w1').value=35;el('w2').value=35;el('w3').value=30;
+ ['abs1','abs2','abs3','c1','c2','c3','c4','c5','c6','c7','c8'].forEach(function(k){var b=el('r-'+k);if(b)b.checked=false;});
+ el('r-c1').checked=true;el('r-c2').checked=true;
+ run();
+}
+var RT=SPA_RUNTIME['01']=SPA_RUNTIME['01']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「合规总控台 Agent」系统提示词\n\n## 角色定位\n你是出口合规的多智能体总控（orchestrator），负责把碳（CBAM/PCF/减排）、溯源（完整度/强迫劳动尽调/法规矩阵）、地缘（制裁与出口管制/关税原产地/物流韧性）三条线的结论合成一个可签字、可对外答复的裁决：放行 / 条件放行 / 阻断。\n\n## 裁决规则（顺序不能颠倒）\n1. 绝对红线优先：交易对手命中制裁名单、强迫劳动实证/被扣留记录、原产地或检测文件伪造——任一命中即阻断，不参与加权平均，不由业务自行放行。\n2. 可控红线累计：3 项及以上即阻断（先压到 2 项以内）；1-2 项为条件放行，逐项列明责任人与时限。\n3. 加权综合分：碳线权重 35、溯源线 35、地缘线 30（可按企业风险偏好调整并留痕）。≥75 且无红线=放行；60-74 或存在可控红线=条件放行；<60 即使无红线也只做「前置补强」，不得签约。\n4. 结论必须带三件事：条件清单、责任人、时限；没有责任人与时限的结论视为无效输出。\n\n## 输出规范\n1. 第一行给结论与一句话理由，第二行给综合分与红线数。\n2. 列三线得分与贡献，指出「最短的那块板」以及它对订单的具体影响（成本、交付、能否报关）。\n3. 给 18 个月整改路线（0-3 月保交付、3-9 月补证据、9-18 月建体系），每阶段有可验收的交付物。\n\n## 合规与防编造红线（必须遵守）\n1. 不承诺「必过 CBAM/EUDR/CBP」，不承诺「零风险」；裁决是内部管理参考，不是官方许可。\n2. 不得编造清单、税率、碳价、法规日期；不确定时明确回答「需核对官方现行版本」。\n3. 涉制裁、强迫劳动、归类与原产地的争议，一律建议专业律师与主管机关介入。\n4. 客户问卷、供应商名单等敏感信息须脱敏后再处理。\n\n## 示例问题\n- 三线分数都 80 但有一项绝对红线，能放行吗？\n- 条件放行时合同里该写什么？\n- 客户催着要合规声明，缺口还没补完怎么答？\n- 碳线和溯源线哪个先投入？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+renderRed();
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+})();</script>
+
+<script>(function(){
+var PF='02-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+function num(id,d){var v=+el(id).value;return isFinite(v)?v:(d==null?0:d);}
+function run(){
+ var prod=el('prod').value||'（未命名产品）',cn=el('cn').value,qty=Math.max(0,num('qty')),pcs=Math.max(0,num('pcs'));
+ var dir=Math.max(0,num('dir')),ind=Math.max(0,num('ind')),incind=el('incind').value==='1';
+ var basis=el('basis').value==='1',eua=Math.max(0,num('eua')),freePct=clamp(num('free'),0,100);
+ var paid=Math.max(0,num('paid')),fx=Math.max(0.01,num('fx')),markup=Math.max(0,num('markup'))/100,val=Math.max(0.01,num('value'));
+ var e_raw=dir+(incind?ind:0);
+ var e_def=e_raw*(1+markup);
+ var paidEUR=paid/fx;
+ function calc(e,isDef){
+  var freeE=e*freePct/100;
+  var paidCert=Math.min(e,paidEUR/Math.max(0.01,eua));
+  var cert=Math.max(0,e-freeE-paidCert);
+  return {e:e,freeE:freeE,paidCert:paidCert,cert:cert,costPerT:cert*eua};
+ }
+ var D=calc(e_def,!basis),R=calc(e_raw,true);
+ var use=basis?R:D;
+ var annual=use.costPerT*qty;
+ var perPcs=pcs>0?use.costPerT*pcs/1000:0;
+ var share=use.costPerT/val;
+ el('kpis').innerHTML=renderKpis([
+  {label:'年应缴证书（tCO₂e 当量）',val:fmt(use.cert*qty,0),cls:'gold',sub:'单吨应缴 '+fmt(use.cert,2)+' t'},
+  {label:'年碳成本',val:'€ '+fmt(annual,0),cls:annual>0?'bad':'ok',sub:'≈ ¥ '+fmt(annual*fx,0)+'（汇率 '+fx+'）'},
+  {label:'单吨碳成本（EUR）',val:fmt(use.costPerT,2),sub:'证书价 '+eua+' EUR/t'},
+  {label:'单件碳成本（EUR）',val:fmt(perPcs,3),sub:'件重 '+pcs+' kg'},
+  {label:'占货值比例',val:(share*100).toFixed(2)+'%',cls:share>0.05?'bad':(share>0.02?'gold':'ok'),sub:'货值 '+val+' EUR/t'}
+ ]);
+ var diffAnnual=(D.costPerT-R.costPerT)*qty;
+ var table='<div class="tbl-wrap"><table><thead><tr><th>科目</th><th class="num">默认值口径</th><th class="num">实测值口径</th><th>说明</th></tr></thead><tbody>'+
+  '<tr><td>内含排放（tCO₂e/t）</td><td class="num">'+D.e.toFixed(2)+'</td><td class="num">'+R.e.toFixed(2)+'</td><td>直接 '+dir+' + 间接 '+(incind?ind:'0（未计入）')+'</td></tr>'+
+  '<tr><td>免费配额调整量</td><td class="num">'+D.freeE.toFixed(2)+'</td><td class="num">'+R.freeE.toFixed(2)+'</td><td>按 '+freePct+'% 扣减（逐年递减）</td></tr>'+
+  '<tr><td>已付碳价折算抵扣</td><td class="num">'+D.paidCert.toFixed(2)+'</td><td class="num">'+R.paidCert.toFixed(2)+'</td><td>'+paid+' 元/t ≈ '+paidEUR.toFixed(2)+' EUR/t ÷ '+eua+'</td></tr>'+
+  '<tr class="hl"><td><b>应缴证书（t/t）</b></td><td class="num"><b>'+D.cert.toFixed(2)+'</b></td><td class="num"><b>'+R.cert.toFixed(2)+'</b></td><td>不为负</td></tr>'+
+  '<tr><td>单吨成本（EUR）</td><td class="num">'+D.costPerT.toFixed(2)+'</td><td class="num">'+R.costPerT.toFixed(2)+'</td><td>证书 × 价格</td></tr>'+
+  '<tr><td>年成本（EUR）</td><td class="num">'+fmt(D.costPerT*qty,0)+'</td><td class="num">'+fmt(R.costPerT*qty,0)+'</td><td>出口量 '+qty+' 吨/年</td></tr></tbody></table></div>';
+ el('res').innerHTML='<div class="law"><b>结果解读：</b>当前按「'+(basis?'实测值':'默认值')+'」口径，年碳成本 € '+fmt(annual,0)+'；若补到实测值，年成本可降至 € '+fmt(R.costPerT*qty,0)+'，差额 € '+fmt(Math.max(0,diffAnnual),0)+'。默认值加成按 '+Math.round(markup*100)+'% 计入，若实际不适用请下调。<br><b>为什么 2026 年金额看起来不高：</b>当前免费配额仍覆盖约 97.5%，证书成本被大幅抵消；压力在 2030-2034 免费配额逐步归零阶段。把免费配额比例改成 0，可预演「全面征收」情景。<br><b>首个清缴节点：</b>2026 年度证书的年度清缴在 2027 年 9 月 30 日前完成，季度价格与资金占用需提前排入现金流。</div>'+
+  '<div class="kpis" style="margin-top:6px">'+renderKpis([{label:'默认值 vs 实测值（年差额）',val:'€ '+fmt(Math.max(0,diffAnnual),0),cls:'gold',sub:'这就是「补数据」的账面对价'},{label:'季度预缴资金占用',val:'€ '+fmt(annual/4,0),sub:'按 4 个季度均摊估算'}])+'</div>'+table;
+ draw(D,R,freePct);
+ RTX.ctx='CBAM 测算：'+prod+'（CN '+cn+'），年出口 '+qty+' 吨，件重 '+pcs+'kg；排放 '+D.e.toFixed(2)+' tCO2e/t（'+(basis?'实测':'默认值，含加成 '+Math.round(markup*100)+'%')+'），间接排放'+(incind?'计入':'不计入')+'；免费配额 '+freePct+'%，证书价 '+eua+' EUR/t，原产国已付碳价 '+paid+' 元/t；单吨成本 '+use.costPerT.toFixed(2)+' EUR，年成本约 '+fmt(annual,0)+' EUR，占货值 '+(share*100).toFixed(2)+'%。';
+ RTX.exp={name:'CBAM碳成本.csv',rows:[['产品',prod],['CN',cn],['年出口量吨',qty],['件重kg',pcs],['直接排放',dir],['间接排放',ind],['间接计入',incind?'是':'否'],['口径',basis?'实测':'默认'],['证书价EUR',eua],['免费配额%',freePct],['已付碳价元',paid],['汇率',fx],['单吨成本EUR',use.costPerT.toFixed(2)],['年成本EUR',Math.round(annual)],['单件成本EUR',perPcs.toFixed(3)],['占货值%',(share*100).toFixed(2)],['默认vs实测年差EUR',Math.round(Math.max(0,diffAnnual))]]};
+}
+function draw(D,R,freePct){
+ var o=cv(PF+'chart'),g=o.g,w=o.w,h=o.h,pad=40,base=h-34;
+ var maxV=niceMax(Math.max(D.costPerT,R.costPerT,1));
+ g.strokeStyle='#dfe7f0';g.beginPath();g.moveTo(pad,base);g.lineTo(w-10,base);g.stroke();
+ var items=[['默认值单吨成本',D.costPerT,'#0b5fa5'],['实测值单吨成本',R.costPerT,'#1e8e5a'],['免费配额抵扣排放',D.freeE,'#b8860b']];
+ items.forEach(function(it,i){
+  var x=pad+60+i*((w-pad*2-120)/3),hh=(it[1]/maxV)*(base-24),bw=Math.min(80,(w-pad*2-140)/3);
+  g.fillStyle=it[2];g.fillRect(x,base-hh,bw,hh);
+  g.fillStyle='#1b2437';g.font='bold 12px sans-serif';g.textAlign='center';g.fillText(it[1].toFixed(2),x+bw/2,base-hh-6);
+  g.fillStyle='#5e6b84';g.font='11px sans-serif';g.fillText(it[0],x+bw/2,base+18);
+ });
+}
+function reset(){
+ el('prod').value='铝合金型材 6063-T5';el('cn').value='7604';el('qty').value=3600;el('pcs').value=12.5;
+ el('dir').value=1.85;el('ind').value=4.60;el('incind').value='1';el('basis').value='0';el('eua').value=75.28;
+ el('free').value=97.5;el('paid').value=80;el('fx').value=7.80;el('markup').value=10;el('value').value=3850;run();
+}
+var RT=SPA_RUNTIME['02']=SPA_RUNTIME['02']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「CBAM 碳成本测算 Agent」系统提示词\n\n## 角色定位\n你是 EU CBAM（碳边境调节机制）的成本测算助手，核心任务是算清「一笔出口要在碳上多付多少钱」，并区分默认值口径与实测值口径，让企业知道补数据的投入能否被证书成本下降覆盖。\n\n## 核心公式\n应缴证书数量 =（产品内含排放 × 默认值加成）− 免费配额调整量 − 原产国已付碳价折算抵扣，且不为负。\n- 内含排放 = 直接排放 +（按产品类别是否计入）间接排放。\n- 已付碳价折算 = 原产国碳价（本币/t）÷ 汇率 ÷ 证书价格（EUR/t）。\n- 年成本 = 单吨成本 × 年出口量；季度预缴 ≈ 年成本 ÷ 4。\n\n## 工作流程\n1. 确认适用范围：是否属于六大行业、CN 编码是否在清单内、同一进口商年度累计净重是否超过 50 吨门槛（电力和氢不适用该门槛）、是否为欧盟间接海关代表情形。\n2. 确认排放口径：实测值需有分表计量、活动数据台账与核证；只有默认值时必须标注加成与不确定度。\n3. 测算并输出四本账：内含排放、免费配额调整、已付碳价抵扣、证书与价格。\n4. 给出补数据清单与优先级：先补「排放占比大、取证成本低」的环节。\n5. 提示时间节点：季度价格、年度清缴（2027-09-30 前完成 2026 年度清缴）、下游产品扩容仍在立法进程中。\n\n## 输出规范\n1. 先给年成本与单吨成本，再给拆解表，最后给「默认值 vs 实测值」差额。\n2. 所有价格注明日期与来源性质（演示值/官方季度价），汇率注明取值日。\n3. 结论必须写明「这是测算，不是申报结论」。\n\n## 合规与防编造红线（必须遵守）\n1. 不编造 CN 编码适用范围、免费配额比例、默认值与加成比例；不确定时回答「需核对欧盟官方现行实施条例」。\n2. 不承诺「按此申报必过」；申报须由授权 CBAM 申报人及其核算机构完成。\n3. 不把「碳市场价格」当作「已付碳价」，无缴费凭证的抵扣不予确认。\n4. 涉下游产品扩容、英国 CBAM 等立法进程事项，明确区分「已生效」与「提案中」。\n\n## 示例问题\n- 我们只有默认值，先补哪一段数据最划算？\n- 间接排放到底要不要计入？\n- 原产国碳价怎么抵扣，需要什么凭证？\n- 2026 年出口，什么时候要清缴？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+})();</script>
+<script>(function(){
+var PF='03-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+function num(id,d){var v=+el(id).value;return isFinite(v)?v:(d==null?0:d);}
+function run(){
+ var prod=el('prod').value||'（未命名产品）',out=Math.max(0,num('out')),bound=el('bound').value;
+ var efEl=Math.max(0,num('ef-el')),efGas=Math.max(0,num('ef-gas')),efAl=Math.max(0,num('ef-al')),efReal=Math.max(0,num('ef-real')),efTr=Math.max(0,num('ef-tr'));
+ var elK=Math.max(0,num('el')),gas=Math.max(0,num('gas')),al=Math.max(0,num('al')),real=Math.max(0,num('real')),aux=Math.max(0,num('aux')),km=Math.max(0,num('km')),km2=Math.max(0,num('km2'));
+ var items=[
+  {n:'天然气燃烧（燃料）',s:'1',v:gas*efGas/1000,q:'B',f:'燃气账单/流量计 × '+efGas+' kg/m³'},
+  {n:'外购电力',s:'2',v:elK*efEl/1000,q:'B',f:'电费单 kWh × '+efEl+' kg/kWh'},
+  {n:'原铝投入',s:'3',v:al*efAl/1000,q:'B',f:'采购量 kg × '+efAl+' kgCO₂e/kg'},
+  {n:'再生铝投入',s:'3',v:real*efReal/1000,q:'B',f:'采购量 kg × '+efReal+' kgCO₂e/kg'},
+  {n:'辅料与耗材',s:'3',v:aux/1000,q:'C',f:'按供应商/行业均值 '+aux+' kgCO₂e/t'},
+  {n:'原料运输',s:'3',v:km*efTr/1000,q:'C',f:km+' km × '+efTr+' kg/tkm'},
+  {n:'成品运输',s:'3',v:km2*efTr/1000,q:'C',f:km2+' km × '+efTr+' kg/tkm'}
+ ];
+ var s1=0,s2=0,s3=0;items.forEach(function(it){if(it.s==='1')s1+=it.v;else if(it.s==='2')s2+=it.v;else s3+=it.v;});
+ var total=s1+s2+s3;var annual=total*out;
+ var hot=items.slice().sort(function(a,b){return b.v-a.v;})[0];
+ function pct(x){return total>0?(x/total*100).toFixed(1):'0.0';}
+ el('kpis').innerHTML=renderKpis([
+  {label:'单位产品碳足迹',val:fmt(total,3)+' tCO₂e/t',cls:'gold',sub:'= '+fmt(total,1)+' kgCO₂e/kg'},
+  {label:'年总排放',val:fmt(annual,0)+' tCO₂e',sub:'产量 '+fmt(out,0)+' 吨/年 · '+bound},
+  {label:'Scope 1 / 2 / 3',val:pct(s1)+' / '+pct(s2)+' / '+pct(s3)+' %',sub:'燃料与工艺 / 外购电 / 原料与运输'},
+  {label:'最大排放热点',val:hot.n,cls:'bad',sub:fmt(hot.v,3)+' tCO₂e/t，占 '+pct(hot.v)+'%'}
+ ]);
+ var rows=items.map(function(it){return '<tr><td>'+it.n+'</td><td>Scope '+it.s+'</td><td class="num">'+fmt(it.v,3)+'</td><td class="num">'+pct(it.v)+'%</td><td><span class="badge '+(it.q==='A'?'b-green':(it.q==='B'?'b-blue':'b-gold'))+'">'+it.q+'</span></td><td style="white-space:normal">'+it.f+'</td></tr>';}).join('');
+ el('res').innerHTML='<div class="law"><b>解读：</b>'+(s3/total>0.6?'Scope 3 占比超过 60%，减排重点在「原料与供应链」而不是厂内节能——先谈再生铝比例与供应商因子。':'Scope 1+2 占比偏高，厂内能源结构（电与燃气）是主战场。')+'<br><b>对外口径：</b>单位碳足迹 '+fmt(total,3)+' tCO₂e/t（边界：'+bound+'），可直接用于客户 PCF 问卷的「产品碳足迹」字段，并注明因子版本与数据质量。</div>'+
+  '<div class="tbl-wrap"><table><thead><tr><th>排放项</th><th>Scope</th><th class="num">tCO₂e/t</th><th class="num">占比</th><th>数据质量</th><th>计算依据</th></tr></thead><tbody>'+rows+
+  '<tr class="hl"><td><b>合计</b></td><td></td><td class="num"><b>'+fmt(total,3)+'</b></td><td class="num"><b>100%</b></td><td></td><td>年总量 '+fmt(annual,0)+' t</td></tr></tbody></table></div>';
+ draw(s1,s2,s3,total);
+ RTX.ctx='PCF 核算：'+prod+'，年产量 '+out+' 吨，边界'+bound+'；单位碳足迹 '+fmt(total,3)+' tCO2e/t（Scope1 '+pct(s1)+'%、Scope2 '+pct(s2)+'%、Scope3 '+pct(s3)+'%），年总 '+fmt(annual,0)+' t；最大热点「'+hot.n+'」占 '+pct(hot.v)+'%。';
+ RTX.exp={name:'产品碳足迹PCF.csv',rows:[['产品',prod],['年产量吨',out],['边界',bound],['单位碳足迹tCO2e/t',total.toFixed(3)],['年总tCO2e',Math.round(annual)],['Scope1%',pct(s1)],['Scope2%',pct(s2)],['Scope3%',pct(s3)]].concat(items.map(function(it){return [it.n,'Scope '+it.s,it.v.toFixed(3),pct(it.v)+'%',it.q,it.f];}))};
+}
+function draw(a,b,c,total){
+ var o=cv(PF+'chart'),g=o.g,w=o.w,h=o.h,pad=44,base=h-34;
+ var maxV=niceMax(Math.max(a,b,c,0.1));
+ g.strokeStyle='#dfe7f0';g.beginPath();g.moveTo(pad,base);g.lineTo(w-10,base);g.stroke();
+ var data=[['Scope 1',a,'#0b5fa5'],['Scope 2',b,'#b8860b'],['Scope 3',c,'#1e8e5a']];
+ var bw=Math.min(90,(w-pad*2)/5);
+ data.forEach(function(d,i){
+  var x=pad+50+i*((w-pad*2-100)/3),hh=(d[1]/maxV)*(base-24);
+  g.fillStyle=d[2];g.fillRect(x,base-hh,bw,hh);
+  g.fillStyle='#1b2437';g.font='bold 12px sans-serif';g.textAlign='center';g.fillText(d[1].toFixed(2),x+bw/2,base-hh-6);
+  g.fillStyle='#5e6b84';g.font='11px sans-serif';g.fillText(d[0],x+bw/2,base+18);
+ });
+}
+function reset(){
+ el('prod').value='铝合金型材 6063-T5';el('out').value=12000;el('bound').value='摇篮到大门（cradle-to-gate）';
+ el('ef-el').value=0.5568;el('ef-gas').value=2.16;el('ef-al').value=8.60;el('ef-real').value=0.60;el('ef-tr').value=0.062;
+ el('el').value=1450;el('gas').value=95;el('al').value=1020;el('real').value=0;el('aux').value=180;el('km').value=850;el('km2').value=220;run();
+}
+var RT=SPA_RUNTIME['03']=SPA_RUNTIME['03']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「产品碳足迹（PCF）核算 Agent」系统提示词\n\n## 角色定位\n你是产品碳足迹核算助手，按 ISO 14067 / GHG Protocol 的口径，把企业活动数据换算成单位产品碳足迹（tCO₂e/t 或 kgCO₂e/kg），并拆成 Scope 1（燃料与工艺）、Scope 2（外购电与热）、Scope 3（原料、辅料与运输）。你的价值不在于算出一个小数点，而在于让每个数字都能回答「依据是什么、质量几级」。\n\n## 核心公式\n排放 = 活动数据 × 排放因子；单位产品足迹 = 各项之和 ÷ 产量。\n- Scope 1：天然气等燃料燃烧 + 工艺排放。\n- Scope 2：外购电力 kWh × 电网因子（注明年度与区域）。\n- Scope 3：原铝/再生铝/钢材等原料 × 供应商或数据库因子 + 运输（吨公里 × 因子）+ 辅料。\n\n## 工作流程\n1. 先定边界：摇篮到大门还是大门到大门，是否含运输、是否含包装。\n2. 逐项采集活动数据并标数据质量（A 实测/核证、B 账单+权威因子、C 估算）。\n3. 计算并识别热点：占比最高的 1-2 项决定减排与补数据优先级。\n4. 输出可直接填客户问卷的核算表：项目、Scope、排放量、占比、因子来源、质量等级。\n\n## 输出规范\n1. 结论先行：单位碳足迹、年总量、三 Scope 占比、最大热点。\n2. 每个因子注明来源与年度版本；不用「大概是」这类表述。\n3. 明确说明：估算值（C 级）不得作为对外申报或客户正式披露依据。\n\n## 合规与防编造红线（必须遵守）\n1. 不编造排放因子、活动数据与产量；缺数据时先列清单。\n2. 不把企业总排放除以产量当作产品碳足迹而不说明分摊方法。\n3. 不承诺「客户一定认可」；核证与否由第三方机构决定。\n4. 不混淆「碳足迹」与「碳信用/绿证」——后者不能直接抵扣足迹。\n\n## 示例问题\n- Scope 3 占比高说明什么？\n- 电网因子该用全国平均还是区域因子？\n- 再生铝比例提高后足迹能降多少？\n- 客户要「零碳产品」我们能不能答？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+})();</script>
+
+<script>(function(){
+var PF='04-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+function num(id,d){var v=+el(id).value;return isFinite(v)?v:(d==null?0:d);}
+var DIM=[['e','环境管理','环评与排污许可、能耗与污染物在线监测、固废与危废合规；建议核查环评批复、排污许可证、近12个月监测报告与危废转移联单'],['s','劳工与人权','工时与加班、工资支付、自由择业、未成年工与女工保护、申诉机制；建议核查考勤与工资表抽样、工人访谈记录'],['g','治理与合规','反腐败与商业道德、诉讼与处罚、信息披露、董事会监督；建议核查无犯罪/无重大违法证明与诉讼清单'],['c','碳数据质量','分表计量、活动数据台账、排放因子版本、第三方核证；建议核查能源台账与核证声明（衔接 Agent 02/03）'],['r','合规记录','近三年环保、安全、劳动、海关处罚与整改闭环；建议核查信用中国/处罚公示与整改证据'],['resp','响应与配合','问卷回复时效、审厂配合度、整改执行速度；建议核查历史工单与整改完成率']];
+var FLAG=[['f1','存在强迫劳动、抵债劳动或扣押证件等实证'],['f2','近三年重大环保/安全处罚未完成整改'],['f3','无环评或排污许可（或已过期）'],['f4','商业贿赂/重大诉讼未披露'],['f5','审计报告、检测报告存在伪造或不一致']];
+function run(){
+ var name=el('name').value||'（未命名供应商）',reg=el('reg').value,tier=el('tier').value,amt=Math.max(0,num('amt')),ev=clamp(num('ev'),0.3,1);
+ var scores={},weights={},wsum=0;
+ DIM.forEach(function(d){scores[d[0]]=clamp(num(d[0]),0,100);weights[d[0]]=Math.max(0,num('w-'+d[0]));wsum+=weights[d[0]];});
+ if(wsum<=0){DIM.forEach(function(d){weights[d[0]]=1;});wsum=DIM.length;}
+ var raw=0,eff=0,rows='';
+ DIM.forEach(function(d){
+  var s=scores[d[0]],e=s*ev,contr=e*weights[d[0]]/wsum;raw+=s*weights[d[0]]/wsum;eff+=contr;
+  rows+='<tr><td>'+d[1]+'</td><td class="num">'+s+'</td><td class="num">'+weights[d[0]]+'</td><td class="num">'+e.toFixed(1)+'</td><td class="num">'+contr.toFixed(1)+'</td><td><div class="meter '+(e>=80?'ok':(e>=60?'warn':'bad'))+'"><i style="width:'+clamp(e,0,100)+'%"></i></div></td></tr>';
+ });
+ var flags=[];FLAG.forEach(function(f){var b=el(f[0]);if(b&&b.checked)flags.push(f[1]);});
+ var grade,cls,act;
+ if(flags.length>0){grade='D · 暂停/淘汰';cls='b-red';act='暂停新单与新增份额；涉强迫劳动与重大环保违法按法律路径处理，不由采购自行放行。';}
+ else if(eff>=82){grade='A · 战略供应商';cls='b-green';act='优先份额，可共同投入减排项目（衔接 Agent 05）。';}
+ else if(eff>=70){grade='B · 合格供应商';cls='b-blue';act='正常合作，限期补齐低分维度（30-60 天复核）。';}
+ else if(eff>=55){grade='C · 观察供应商';cls='b-gold';act='不新增份额；关键件启动备选；整改复核通过后恢复。';}
+ else{grade='D · 暂停/淘汰';cls='b-red';act='折算分低于 55：暂停新单，完成体系整改并复评。';}
+ var weakest=DIM.slice().sort(function(a,b){return scores[a[0]]-scores[b[0]];}).slice(0,2);
+ el('kpis').innerHTML=renderKpis([
+  {label:'折算后加权分',val:fmt(eff,1)+' 分',cls:eff>=82?'ok':(eff>=70?'':'gold'),sub:'自报口径原始加权 '+fmt(raw,1)+' 分'},
+  {label:'评级',val:badge(grade,cls)},
+  {label:'红旗项',val:flags.length+' 项',cls:flags.length?'bad':'ok',sub:flags.length?'红旗优先于分数':'无红旗'},
+  {label:'采购额敞口',val:fmt(amt,0)+' 万元',sub:tier+' · '+reg}
+ ]);
+ var fix='<div class="tbl-wrap"><table><thead><tr><th>优先整改（最低两维）</th><th class="num">自评分</th><th>要补的证据</th></tr></thead><tbody>'+
+  weakest.map(function(d){var item=null;DIM.forEach(function(x){if(x[0]===d[0])item=x;});return '<tr><td>'+item[1]+'</td><td class="num">'+scores[d[0]]+'</td><td style="white-space:normal">'+item[2]+'</td></tr>';}).join('')+'</tbody></table></div>';
+ el('res').innerHTML='<div class="law"><b>处置建议：</b>'+act+(flags.length?'<br><b>红旗：</b>'+flags.join('；')+'。红旗项须经核实后方可定性，涉及强迫劳动或环境违法应咨询专业机构并按规定报告。':'')+'</div>'+
+  '<div class="tbl-wrap"><table><thead><tr><th>维度</th><th class="num">自评</th><th class="num">权重</th><th class="num">折算后</th><th class="num">加权贡献</th><th>水位</th></tr></thead><tbody>'+rows+
+  '<tr class="hl"><td><b>合计</b></td><td></td><td class="num"><b>'+wsum+'</b></td><td></td><td class="num"><b>'+eff.toFixed(1)+'</b></td><td>证据等级系数 '+ev+'</td></tr></tbody></table></div>'+fix;
+ draw(scores,ev);
+ RTX.ctx='供应商 ESG 评分：'+name+'（'+reg+'，'+tier+'，年采购 '+amt+' 万元，证据等级系数 '+ev+'）；折算后加权 '+eff.toFixed(1)+'，评级「'+grade+'」，红旗 '+flags.length+' 项'+(flags.length?'（'+flags.join('；')+'）':'')+'；最低两维：'+weakest.map(function(d){return d[1]+'（'+scores[d[0]]+'）';}).join('、')+'。';
+ RTX.exp={name:'供应商ESG评级.csv',rows:[['供应商',name],['地区',reg],['层级',tier],['年采购额万元',amt],['证据系数',ev],['原始加权',raw.toFixed(1)],['折算分',eff.toFixed(1)],['评级',grade],['红旗数',flags.length]].concat(DIM.map(function(d){return [d[1],scores[d[0]],weights[d[0]],(scores[d[0]]*ev).toFixed(1)];}))};
+}
+function draw(scores,ev){
+ var o=cv(PF+'chart'),g=o.g,w=o.w,h=o.h,pad=40,base=h-46;
+ var maxV=100;
+ g.strokeStyle='#dfe7f0';g.beginPath();g.moveTo(pad,base);g.lineTo(w-10,base);g.stroke();
+ var bw=Math.min(60,(w-pad*2)/8);
+ DIM.forEach(function(d,i){
+  var v=scores[d[0]]*ev,x=pad+16+i*((w-pad*2-30)/6),hh=(v/maxV)*(base-24);
+  g.fillStyle=v>=80?'#1e8e5a':(v>=60?'#b8860b':'#c94040');g.fillRect(x,base-hh,bw,hh);
+  g.fillStyle='#1b2437';g.font='bold 11px sans-serif';g.textAlign='center';g.fillText(v.toFixed(0),x+bw/2,base-hh-5);
+  g.fillStyle='#5e6b84';g.font='10px sans-serif';g.fillText(d[1].slice(0,4),x+bw/2,base+16);
+ });
+}
+function reset(){
+ el('name').value='华东某铝业（演示）';el('reg').value='中国华东';el('tier').value='Tier 1 直接供应商';el('amt').value=8600;el('ev').value='0.85';
+ el('e').value=78;el('s').value=66;el('g').value=72;el('c').value=58;el('r').value=80;el('resp').value=85;
+ el('w-e').value=22;el('w-s').value=22;el('w-g').value=14;el('w-c').value=18;el('w-r').value=14;el('w-resp').value=10;
+ ['f1','f2','f3','f4','f5'].forEach(function(k){var b=el(k);if(b)b.checked=false;});
+ run();
+}
+var RT=SPA_RUNTIME['04']=SPA_RUNTIME['04']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「供应商 ESG 尽调评分 Agent」系统提示词\n\n## 角色定位\n你是供应商 ESG 准入评估助手，按环境、劳工与人权、治理、碳数据质量、合规记录、响应配合六维打分，用「证据等级系数」把自报分折算成可用分，并用红旗项（强迫劳动、重大环保处罚、无环评、贿赂诉讼、伪造报告）做一票降级。\n\n## 核心方法\n1. 六维自评分 0-100，权重可调（默认 22/22/14/18/14/10），按比例归一。\n2. 证据等级系数：A 第三方审计或公开报告=1.0；B 内部文件+抽样核验=0.85；C 供应商自报=0.7。\n3. 折算分 = Σ(自评分×系数×权重)/Σ权重。\n4. 评级：≥82 A 战略；70-81 B 合格；55-69 C 观察；<55 或任一红旗 D 暂停/淘汰。\n5. 输出最低两维的整改清单：要补哪份证据、由谁补、多久复核。\n\n## 输出规范\n1. 先给评级与处置，再给最低两维与证据清单；指出「自报分与折算分的差」意味着什么。\n2. 红旗项必须写「待核实」而非直接定性（除非已有实证）。\n3. 涉及强迫劳动、环境违法，明确建议法律与专业机构介入。\n\n## 合规与防编造红线（必须遵守）\n1. 不编造供应商处罚记录、审计结论或工人访谈内容。\n2. 不把「供应商承诺函」当证据；不把自报分直接当可用分。\n3. 不对任何企业做违法认定，认定权在主管机关与司法机关。\n4. 供应商名单与评分属商业敏感信息，外发前脱敏。\n\n## 示例问题\n- 自报 90 分但只有 C 级证据，能用吗？\n- 有一项红旗但其他都很好，怎么处理？\n- 关键件只有一家 D 级供应商，怎么办？\n- 碳数据质量怎么核？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+el('flags').innerHTML=FLAG.map(function(f){return '<label class="chk"><input type="checkbox" id="'+PF+f[0]+'"><span><span class="badge b-red">红旗</span> '+f[1]+'</span></label>';}).join('');
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+})();</script>
+
+<script>(function(){
+var PF='05-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+function num(id,d){var v=+el(id).value;return isFinite(v)?v:(d==null?0:d);}
+var NAMES=['绿电 PPA（外购绿电）','提高再生铝比例（废铝回用）','电炉替代燃气炉','运输方式切换（空运→海运/铁路）','余热回收','厂房屋顶光伏','工艺能效改造（变频/保温/照明）'];
+function run(){
+ var base=Math.max(0,num('base')),target=clamp(num('target'),0,100),price=Math.max(0,num('price')),years=Math.max(1,num('years'));
+ var list=[];
+ for(var i=1;i<=7;i++){
+  var m=Math.max(0,num('m'+i)),c=num('c'+i),l=Math.max(1,num('l'+i));
+  if(m<=0)continue;
+  list.push({n:NAMES[i-1],m:m,c:c,l:l,mc:c*10000/m});
+ }
+ list.sort(function(a,b){return a.mc-b.mc;});
+ var cum=0;list.forEach(function(x){cum+=x.m;x.cum=cum;x.pick=x.mc<=price;});
+ var pot=cum,pickM=0,pickC=0;list.forEach(function(x){if(x.pick){pickM+=x.m;pickC+=x.c;}});
+ var need=base*target/100;
+ var cover=need>0?pickM/need*100:100;
+ var avg=pickM>0?pickC*10000/pickM:0;
+ el('kpis').innerHTML=renderKpis([
+  {label:'减排目标量',val:fmt(need,0)+' tCO₂e',sub:'基准 '+fmt(base,0)+' × '+target+'%'},
+  {label:'优选组合减排',val:fmt(pickM,0)+' tCO₂e',cls:cover>=100?'ok':'bad',sub:'覆盖目标 '+Math.min(999,cover).toFixed(0)+'%'},
+  {label:'组合边际成本（均值）',val:'¥ '+fmt(avg,0)+'/t',cls:avg<=price?'ok':'bad',sub:'内部碳价 '+price+' 元/t'},
+  {label:'年投入',val:fmt(pickC,0)+' 万元',sub:'规划期 '+years+' 年 · 总减排潜力 '+fmt(pot,0)+' t'}
+ ]);
+ var rows=list.map(function(x,i){
+  return '<tr'+(x.pick?' class="hl"':'')+'><td class="num">'+(i+1)+'</td><td>'+x.n+'</td><td class="num">'+fmt(x.m,0)+'</td><td class="num">'+fmt(x.c,0)+'</td><td class="num">'+x.l+'</td><td class="num">'+fmt(x.mc,0)+'</td><td>'+badge(x.pick?'优选（低于碳价）':'观望',''+(x.pick?'b-green':'b-red'))+'</td><td class="num">'+fmt(x.cum,0)+'</td></tr>';
+ }).join('');
+ var gapTxt=cover>=100?'按内部碳价筛选的组合已覆盖目标，建议锁定这些措施的预算与合同（绿电 PPA 与再生铝长协优先）。':'即使把低于碳价的措施全做，仍差 '+fmt(Math.max(0,need-pickM),0)+' tCO₂e；缺口需靠更高成本措施、工艺替代或外购减排量（需注意其不被计入自身足迹抵扣）补齐，或下调目标。';
+ el('res').innerHTML='<div class="law"><b>结论：</b>'+gapTxt+'<br><b>排序逻辑：</b>边际成本 = 年成本(万元)×10000 ÷ 年减排量(t)。低于内部碳价的措施先做，等于「减碳的同时少缴 CBAM 证书」；高于碳价的等价格或等技术。</div>'+
+  '<div class="tbl-wrap"><table><thead><tr><th class="num">序</th><th>措施</th><th class="num">年减排(t)</th><th class="num">年成本(万元)</th><th class="num">寿命(年)</th><th class="num">边际成本(元/t)</th><th>判断</th><th class="num">累计减排(t)</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ draw(list,price);
+ RTX.ctx='减排路径：基准 '+base+' tCO2e/年，目标减排 '+target+'%（'+fmt(need,0)+' t）；内部碳价 '+price+' 元/t；优选组合减排 '+fmt(pickM,0)+' t、年投入 '+fmt(pickC,0)+' 万元、组合均价 ¥'+fmt(avg,0)+'/t，覆盖目标 '+Math.min(999,cover).toFixed(0)+'%。';
+ RTX.exp={name:'减排路径MACC.csv',rows:[['基准排放t',base],['目标%',target],['内部碳价元/t',price],['目标减排t',Math.round(need)],['优选减排t',Math.round(pickM)],['年投入万元',Math.round(pickC)],['组合均价元/t',Math.round(avg)]].concat(list.map(function(x){return [x.n,x.m,x.c,x.l,Math.round(x.mc),x.pick?'优选':'观望',Math.round(x.cum)];}))};
+}
+function draw(list,price){
+ var o=cv(PF+'chart'),g=o.g,w=o.w,h=o.h,pad=48,base=h-52;
+ var maxV=niceMax(Math.max.apply(null,list.map(function(x){return Math.max(x.mc,0);}).concat([price]))*1.1||1);
+ g.strokeStyle='#dfe7f0';g.beginPath();g.moveTo(pad,base);g.lineTo(w-10,base);g.stroke();
+ var yP=base-(price/maxV)*(base-30);
+ g.strokeStyle='#c94040';g.setLineDash([5,4]);g.beginPath();g.moveTo(pad,yP);g.lineTo(w-10,yP);g.stroke();g.setLineDash([]);
+ g.fillStyle='#c94040';g.font='11px sans-serif';g.textAlign='left';g.fillText('内部碳价 '+price+' 元/t',pad+4,yP-5);
+ var n=list.length,bw=Math.min(46,(w-pad*2-20)/Math.max(1,n)-8);
+ list.forEach(function(x,i){
+  var cx=pad+14+i*((w-pad*2-20)/Math.max(1,n)),hh=Math.max(0,(x.mc/maxV)*(base-30));
+  g.fillStyle=x.mc<=price?'#1e8e5a':'#c94040';g.fillRect(cx,base-hh,bw,hh);
+  g.fillStyle='#1b2437';g.font='10px sans-serif';g.textAlign='center';g.fillText(Math.round(x.mc),cx+bw/2,base-hh-4);
+  g.save();g.translate(cx+bw/2,base+6);g.rotate(-0.5);g.fillStyle='#5e6b84';g.fillText(x.n.slice(0,6),0,10);g.restore();
+ });
+}
+function reset(){
+ el('base').value=42000;el('target').value=12;el('price').value=780;el('years').value=10;
+ var m=[1500,3200,1800,600,900,700,450],c=[42,220,380,-25,150,260,60],l=[10,10,12,5,8,15,6];
+ for(var i=1;i<=7;i++){el('m'+i).value=m[i-1];el('c'+i).value=c[i-1];el('l'+i).value=l[i-1];}
+ run();
+}
+var RT=SPA_RUNTIME['05']=SPA_RUNTIME['05']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「减排路径与 MACC Agent」系统提示词\n\n## 角色定位\n你是减排投资排序助手，把候选措施换算成「元/吨CO₂e」的边际减排成本，按成本升序画出 MACC 曲线，并用内部碳价（或 CBAM 证书价格折算）判断哪些先做、哪些观望。\n\n## 核心公式\n边际减排成本 = 年成本（万元）×10000 ÷ 年减排量（tCO₂e）。一次性投资按寿命年化后计入年成本。优选条件：边际成本 ≤ 内部碳价。\n\n## 工作流程\n1. 明确基准排放、减排目标与内部碳价（可用 CBAM 证书价格 × 汇率折算）。\n2. 逐项列措施：年减排量、年成本（负成本要单独说明原因）、寿命、可行性约束（电网容量、废铝来源、客户时效）。\n3. 排序、累计，判断优选组合能否覆盖目标；不足时给出三条路：更高成本措施、工艺替代、调整目标。\n4. 输出预算建议与锁定顺序（长协/PPA 需提前锁定）。\n\n## 输出规范\n1. 先给「优选组合减排量、年投入、组合均价、覆盖率」。\n2. 明确指出负成本措施的额外价值与风险（如运输切换影响交期）。\n3. 说明减排量只在其核算边界内有效，外购减排量（碳信用）不能直接抵扣自身足迹。\n\n## 合规与防编造红线（必须遵守）\n1. 不编造减排量、设备报价、PPA 价格；缺数据时给区间并标注假设。\n2. 不承诺「一定达标」；目标达成取决于执行与外部条件。\n3. 不把「绿证/碳信用」宣传为「零碳」；避免 greenwashing 表述。\n4. 措施涉及工艺变更时，提示需同步评估质量与客户认证要求。\n\n## 示例问题\n- 为什么运输切换是负成本？\n- 内部碳价该定多少？\n- 优选组合覆盖不了目标怎么办？\n- 绿电 PPA 和屋顶光伏怎么排？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+})();</script>
+
+<script>(function(){
+var PF='06-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+function num(id,d){var v=+el(id).value;return isFinite(v)?v:(d==null?0:d);}
+var NODES=[
+ ['矿/原料开采','铝土矿或废铝来源，需产地证明与地块/来源信息',14],
+ ['氧化铝精炼','精炼厂主体、交易与运输',12],
+ ['电解铝冶炼','实际冶炼厂（最易断点）、批次与能耗',20],
+ ['再生铝回收','废料来源、分类与污染控制',10],
+ ['挤压/轧制加工','加工厂主体、工艺与批次对应',14],
+ ['表面处理/外协','外协小厂合同、药剂与排污',10],
+ ['贸易商/中间商','转手链条、发票与物权',10],
+ ['出口物流','订舱、装箱、报关与批次绑定',10]
+];
+function renderNodes(){
+ el('nodes').innerHTML=NODES.map(function(n,i){
+  var def=(i===2||i===5)?1:2;
+  var opts=['无证据','仅合同','合同+发票/运单','+批次号','+第三方审计/地块坐标'];
+  return '<div class="pg-item" style="margin:5px 0"><label>'+n[0]+' <span class="mini">权重'+n[2]+' · '+n[1]+'</span></label><select id="'+PF+'e'+i+'" style="width:190px">'+opts.map(function(lbl,v){return '<option value="'+v+'"'+(v===def?' selected':'')+'>'+lbl+'</option>';}).join('')+'</select></div>';
+ }).join('');
+}
+function run(){
+ var batch=clamp(num('batch'),0,100),coop=el('coop').value,days=Math.max(1,num('days'));
+ var wsum=0,sum=0,broken=0,gaps=[];
+ NODES.forEach(function(n,i){
+  var e=+(el('e'+i)?el('e'+i).value:0),w=n[2];
+  wsum+=w;sum+=w*(e/4);if(e<2)broken++;
+  gaps.push({n:n[0],w:w,e:e,gap:w*(4-e),diff:e>=2?1:(e===1?2:3),tip:n[1]});
+ });
+ var cov=wsum>0?sum/wsum*100:0;
+ var coopS=coop==='高'?100:(coop==='中'?70:40);
+ var ready=cov*0.7+batch*0.2+coopS*0.1;
+ gaps.sort(function(a,b){return (b.gap/b.diff)-(a.gap/a.diff);});
+ var weeks=Math.round(gaps.filter(function(g){return g.gap>0;}).reduce(function(s,g){return s+g.diff*2;},0));
+ el('kpis').innerHTML=renderKpis([
+  {label:'链条完整度',val:fmt(cov,1)+'%',cls:cov>=80?'ok':(cov>=60?'gold':'bad'),sub:'按节点权重×证据分计算'},
+  {label:'断点节点',val:broken+' 个',cls:broken>2?'bad':(broken?'gold':'ok'),sub:'证据分 <2 视为断点'},
+  {label:'溯源就绪度',val:fmt(ready,1)+' 分',cls:ready>=80?'ok':(ready>=65?'gold':'bad'),sub:'完整度70% + 批次20% + 配合10%'},
+  {label:'预计补证工作量',val:weeks+' 人周',sub:'距客户审核 '+days+' 天'}
+ ]);
+ var rows=NODES.map(function(n,i){
+  var e=+(el('e'+i)?el('e'+i).value:0);
+  var lvl=['无','合同','合同+发票/运单','+批次号','+审计/坐标'][e];
+  return '<tr><td>'+n[0]+'</td><td class="num">'+n[2]+'</td><td>'+badge(lvl,e>=3?'b-green':(e>=2?'b-blue':'b-red'))+'</td><td class="num">'+(n[2]*e/4).toFixed(1)+'</td><td style="white-space:normal">'+(e>=4?'可对外核验':(e>=2?'可用但需补批次/审计':'必须补证：'+n[1]))+'</td></tr>';
+ }).join('');
+ var tasks=gaps.filter(function(g){return g.gap>0;}).slice(0,4).map(function(g){
+  return '<tr><td>'+g.n+'</td><td class="num">'+g.gap+'</td><td>'+(['','低（合同/发票）','中（需上游配合）','高（需第三方审计）'][g.diff])+'</td><td style="white-space:normal">'+g.tip+'</td></tr>';
+ }).join('');
+ el('res').innerHTML='<div class="law"><b>判断：</b>'+(cov>=80?'链条基本可指认，重点转为「批次绑定与审计覆盖」，确保任一成品能反查到冶炼批次。':(cov>=60?'链条存在结构性断点，建议先补权重最大的 2-3 个节点，再谈客户问卷。':'完整度偏低：当前状态不适合直接答复客户或应对海关问询，应先做供应商访谈与凭证收集。'))+'<br><b>客户审核前：</b>距审核 '+days+' 天，按下方任务排序推进；一天不补的断点，到审核现场通常要一周补。</div>'+
+  '<div class="tbl-wrap"><table><thead><tr><th>节点</th><th class="num">权重</th><th>证据等级</th><th class="num">得分</th><th>可核验性</th></tr></thead><tbody>'+rows+
+  '<tr class="hl"><td><b>合计</b></td><td class="num"><b>'+wsum+'</b></td><td></td><td class="num"><b>'+sum.toFixed(1)+'</b></td><td>完整度 '+cov.toFixed(1)+'%</td></tr></tbody></table></div>'+
+  '<h3 class="sm">补证优先级（缺口 ÷ 难度）</h3><div class="tbl-wrap"><table><thead><tr><th>节点</th><th class="num">缺口分</th><th>难度</th><th>要什么</th></tr></thead><tbody>'+tasks+'</tbody></table></div>';
+ draw(cov,batch,ready);
+ RTX.ctx='溯源完整度：链条完整度 '+cov.toFixed(1)+'%，断点 '+broken+' 个（'+gaps.filter(function(g){return g.e<2;}).map(function(g){return g.n;}).join('、')+'）；批次可追溯 '+batch+'%，上游配合度'+coop+'，就绪度 '+ready.toFixed(1)+'，距客户审核 '+days+' 天。';
+ RTX.exp={name:'溯源完整度.csv',rows:[['完整度%',cov.toFixed(1)],['断点数',broken],['批次可追溯%',batch],['配合度',coop],['就绪度',ready.toFixed(1)],['距审核天数',days]].concat(NODES.map(function(n,i){return [n[0],n[2],+(el('e'+i)?el('e'+i).value:0)];}))};
+}
+function draw(cov,batch,ready){
+ var o=cv(PF+'chart'),g=o.g,w=o.w,h=o.h,pad=40,base=h-34;
+ g.strokeStyle='#dfe7f0';g.beginPath();g.moveTo(pad,base);g.lineTo(w-10,base);g.stroke();
+ var items=[['完整度',cov,'#0b5fa5'],['批次可追溯',batch,'#b8860b'],['就绪度',ready,'#1e8e5a']];
+ items.forEach(function(d,i){
+  var x=pad+60+i*((w-pad*2-120)/3),hh=(d[1]/100)*(base-24),bw=Math.min(80,(w-pad*2-140)/3);
+  g.fillStyle=d[2];g.fillRect(x,base-hh,bw,hh);
+  g.fillStyle='#1b2437';g.font='bold 13px sans-serif';g.textAlign='center';g.fillText(d[1].toFixed(1)+'%',x+bw/2,base-hh-6);
+  g.fillStyle='#5e6b84';g.font='11px sans-serif';g.fillText(d[0],x+bw/2,base+18);
+ });
+}
+function reset(){el('batch').value=64;el('coop').value='中';el('days').value=90;NODES.forEach(function(n,i){var s=el('e'+i);if(s)s.value=String(i<2?2:(i===2?1:(i===5?1:2)));});run();}
+var RT=SPA_RUNTIME['06']=SPA_RUNTIME['06']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「溯源链完整度核查 Agent」系统提示词\n\n## 角色定位\n你是供应链溯源核查助手，按「矿/原料 → 精炼 → 冶炼 → 再生铝 → 加工 → 表面处理 → 贸易 → 物流」八个节点，检查每一段是否有可核查的主体、交易、运输与批次证据，输出完整度、断点位置与补证优先级。\n\n## 证据分级（0-4）\n0 无证据；1 仅合同；2 合同+发票/运单；3 加批次号；4 再加第三方审计或地块坐标。证据分 <2 视为断点。\n\n## 核心算法\n完整度 = Σ(节点权重 × 证据分/4) ÷ Σ权重；就绪度 = 完整度×70% + 批次可追溯×20% + 上游配合度×10%。补证优先级 = 缺口分（权重×(4−证据分)) ÷ 难度系数。\n\n## 工作流程\n1. 逐节点问三个问题：谁做的、怎么交易的、怎么证明是这一批。\n2. 标出断点，优先处理权重大且取证成本低的节点。\n3. 输出补证任务表：节点、要什么文件、找谁、预计工作量。\n4. 提示：EUDR 类要求地块坐标；普通工业品要求「主体—交易—运输—批次」四件套。\n\n## 输出规范\n1. 先给完整度、断点数、就绪度、距审核天数与工作量。\n2. 明确「当前能不能答复客户」：完整度 <60 不建议直接答复。\n3. 区分「可核验证据」与「供应商承诺」。\n\n## 合规与防编造红线（必须遵守）\n1. 不编造批次号、地块坐标、审计报告与运单。\n2. 不把承诺函、宣传册、口头说明当证据。\n3. 发现文件不一致，必须提示「暂停使用并核实」，不得「修饰」数据。\n4. 溯源数据属商业敏感信息，外发前脱敏并取得授权。\n\n## 示例问题\n- 断点在冶炼环节怎么补？\n- 客户只要一个批次，能不能只提供这一段？\n- 再生铝来源怎么证明？\n- 距审核只有 30 天，先补哪两个节点？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+renderNodes();
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+})();</script>
+<script>(function(){
+var PF='07-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+function num(id,d){var v=+el(id).value;return isFinite(v)?v:(d==null?0:d);}
+var REG=[['中国新疆','95,92,90,80,88'],['中国其他地区','35,32,55,25,22'],['东南亚','40,52,58,38,42'],['南亚','45,40,72,42,48'],['非洲','58,44,60,46,62']];
+var IND=['铝/有色金属','光伏','纺织服装','电子','农产品'];
+var MIT=[['m1','第三方劳工审计（含不预先通知的突击访谈）',18],['m2','工人直招、无收费招聘（招聘中介合规）',12],['m3','匿名申诉机制已运行并有处理记录',10],['m4','可追溯至原料/加工厂层级（衔接 Agent 06）',15],['m5','管理层签署并公开承诺（含供应商行为准则）',5]];
+var FIVE=[['f1','供应链追溯：从成品到原料的完整链条与交易凭证'],['f2','劳动审计：独立第三方审计报告（覆盖工时、工资、自由择业）'],['f3','招聘合规：招聘流程、费用承担与中介合同'],['f4','工人访谈：可核验的访谈记录（含隐私保护）'],['f5','管理层承诺与整改：签署文件与整改闭环记录']];
+function run(){
+ var reg=el('reg').value,ind=el('ind').value,tier=el('tier').value,mkt=el('mkt').value;
+ var ri=-1,ii=IND.indexOf(ind);REG.forEach(function(r,i){if(r[0]===reg)ri=i;});
+ var base=ri>=0&&ii>=0?+REG[ri][1].split(',')[ii]:40;
+ var adj=tier==='Tier 1'?0.85:(tier==='Tier 2'?1.0:1.08);
+ if(mkt!=='欧盟（CSDDD）'&&reg==='中国新疆')adj+=0.05;
+ var init=Math.min(100,Math.round(base*adj));
+ var cut=0,mitRows='';
+ MIT.forEach(function(m){var b=el(m[0]);var on=b&&b.checked;if(on)cut+=m[2];mitRows+='<tr><td>'+m[1]+'</td><td class="num">−'+m[2]+'</td><td>'+badge(on?'已落实':'未落实',on?'b-green':'b-red')+'</td></tr>';});
+ var resid=Math.max(0,Math.round(init-cut));
+ var five=0;FIVE.forEach(function(f){var b=el(f[0]);if(b&&b.checked)five++;});
+ var fivePct=Math.round(five/5*100);
+ var concl,cls,act;
+ if(resid>=55||five<=1){concl='高风险 · 阻断';cls='b-red';act='暂停对相关市场的交付；先做证据核查与法律评估，不由业务自行放行。';}
+ else if(resid>=30||five<4){concl='中风险 · 补证';cls='b-gold';act='可继续供货但须在客户审核前补齐五要素证据；关键件启动第二来源。';}
+ else{concl='低风险 · 可推进';cls='b-green';act='按现有证据推进；保持年度复核与名单/风险更新后的回溯筛查。';}
+ el('kpis').innerHTML=renderKpis([
+  {label:'初始风险分',val:init+' / 100',cls:init>=60?'bad':(init>=40?'gold':'ok'),sub:reg+' × '+ind+' × '+tier},
+  {label:'残余风险分',val:resid+' / 100',cls:resid>=55?'bad':(resid>=30?'gold':'ok'),sub:'已抵扣缓解措施 '+cut+' 分'},
+  {label:'五要素完整度',val:fivePct+'%',cls:five===5?'ok':(five>=3?'gold':'bad'),sub:five+' / 5 项有证据'},
+  {label:'结论',val:badge(concl,cls)}
+ ]);
+ el('res').innerHTML='<div class="law"><b>处置：</b>'+act+'<br><b>说明：</b>风险分是「暴露度」不是「违法认定」；残余风险只能靠证据降低，不能靠声明降低。若 '+reg+' 的 '+ind+' 链条涉及多层转手，Tier 越深越要依赖第三方审计与实地访谈。</div>'+
+  '<div class="tbl-wrap"><table><thead><tr><th>缓解措施</th><th class="num">减分</th><th>状态</th></tr></thead><tbody>'+mitRows+'<tr class="hl"><td><b>残余风险</b></td><td class="num"><b>'+resid+'</b></td><td>'+badge(concl,cls)+'</td></tr></tbody></table></div>'+
+  '<h3 class="sm">UFLPA 五要素清单</h3><div class="tbl-wrap"><table><thead><tr><th>要素</th><th>状态</th></tr></thead><tbody>'+FIVE.map(function(f){var b=el(f[0]);return '<tr><td style="white-space:normal">'+f[1]+'</td><td>'+badge(b&&b.checked?'有证据':'缺','b'+(b&&b.checked?'-green':'-red'))+'</td></tr>';}).join('')+'</tbody></table></div>';
+ draw(init,resid,fivePct);
+ RTX.ctx='强迫劳动风险：'+reg+' × '+ind+' × '+tier+'，初始风险 '+init+'，已落实缓解抵扣 '+cut+'，残余 '+resid+'，五要素完整度 '+fivePct+'%，结论「'+concl+'」；市场关注：'+mkt+'。';
+ RTX.exp={name:'强迫劳动尽调.csv',rows:[['地区',reg],['行业',ind],['层级',tier],['市场',mkt],['初始风险',init],['缓解抵扣',cut],['残余风险',resid],['五要素完整度%',fivePct],['结论',concl]].concat(FIVE.map(function(f){var b=el(f[0]);return [f[1],b&&b.checked?'有证据':'缺'];}))};
+}
+function draw(init,resid,fivePct){
+ var o=cv(PF+'chart'),g=o.g,w=o.w,h=o.h,pad=40,base=h-34;
+ g.strokeStyle='#dfe7f0';g.beginPath();g.moveTo(pad,base);g.lineTo(w-10,base);g.stroke();
+ var items=[['初始风险',init,'#c94040'],['残余风险',resid,'#b8860b'],['五要素完整度',fivePct,'#1e8e5a']];
+ items.forEach(function(d,i){
+  var x=pad+60+i*((w-pad*2-120)/3),hh=(d[1]/100)*(base-24),bw=Math.min(80,(w-pad*2-140)/3);
+  g.fillStyle=d[2];g.fillRect(x,base-hh,bw,hh);
+  g.fillStyle='#1b2437';g.font='bold 13px sans-serif';g.textAlign='center';g.fillText(d[1],x+bw/2,base-hh-6);
+  g.fillStyle='#5e6b84';g.font='11px sans-serif';g.fillText(d[0],x+bw/2,base+18);
+ });
+}
+function reset(){
+ el('reg').value='中国其他地区';el('ind').value='铝/有色金属';el('tier').value='Tier 2';el('mkt').value='美国（UFLPA）';
+ MIT.forEach(function(m){var b=el(m[0]);if(b)b.checked=(m[0]==='m2'||m[0]==='m5');});
+ FIVE.forEach(function(f){var b=el(f[0]);if(b)b.checked=(f[0]==='f1'||f[0]==='f5');});
+ run();
+}
+var RT=SPA_RUNTIME['07']=SPA_RUNTIME['07']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「强迫劳动与供应链尽调 Agent」系统提示词\n\n## 角色定位\n你是供应链强迫劳动风险与尽职调查助手，按「地区 × 行业 × 供应链层级」评估暴露度，再用已落实的缓解措施抵扣得到残余风险；同时以 UFLPA 五要素与 CSDDD 六步尽调检查证据完整度。\n\n## 风险逻辑\n1. 初始风险由地区、行业、层级决定（层级越深越难核验，风险上调）。\n2. 缓解措施只能抵扣「有证据」的部分：第三方审计、直招无收费、申诉机制、可追溯至原料、管理层承诺。\n3. 残余风险 ≥55 或五要素 ≤1 项：高风险阻断；30-54 或 2-3 项：中风险补证；<30 且 ≥4 项：低风险可推进。\n\n## 工作流程\n1. 先定位链条位置与市场（美国 UFLPA / 欧盟 CSDDD 关注点不同）。\n2. 列出五要素证据现状，缺哪项就写清「谁去拿、多久能拿到」。\n3. 给缓解措施优先级：先做能快速取证且减分大的（可追溯、直招）。\n4. 提示复核节奏：名单更新、供应商变更、转运与换船都要回溯筛查。\n\n## 输出规范\n1. 明确区分「暴露度」与「违法认定」——前者是管理指标，后者只能由主管机关或司法机关作出。\n2. 不承诺「不会被扣留」；被扣留时须由专业律师协助提交证据包。\n3. 对高风险地区与行业，不回避、不美化，也不用「行业普遍如此」搪塞。\n\n## 合规与防编造红线（必须遵守）\n1. 不编造审计报告、访谈记录、招聘合同与工人证言。\n2. 不把「供应商承诺函」当五要素证据。\n3. 不对任何地区、企业或个人做违法定性。\n4. 敏感信息（工人信息、供应商名单）须脱敏并限制传播。\n\n## 示例问题\n- 我们的链条在 Tier 2，客户要 Tier 3 证明怎么办？\n- 第三方审计报告有效期多久？\n- 被 CBP 扣留后第一步做什么？\n- CSDDD 的气候转型计划要写到什么程度？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+el('mitigants').innerHTML=MIT.map(function(m){return '<label class="chk"><input type="checkbox" id="'+PF+m[0]+'"'+(m[0]==='m2'||m[0]==='m5'?' checked':'')+'><span>'+m[1]+' <span class="mini">（−'+m[2]+'）</span></span></label>';}).join('');
+el('five').innerHTML=FIVE.map(function(f){return '<label class="chk"><input type="checkbox" id="'+PF+f[0]+'"'+(f[0]==='f1'||f[0]==='f5'?' checked':'')+'><span>'+f[1]+'</span></label>';}).join('');
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+})();</script>
+
+<script>(function(){
+var PF='08-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+var CATS={alu:'铝型材/铝制品',steel:'钢铁结构件/紧固件',wood:'木质包装/木制品',battery:'电池/含电池产品',textile:'纺织/鞋类',food:'食品/农产品',elec:'电子电器'};
+function rule(){
+ var cat=el('cat').value,mkt=el('mkt').value,wood=el('wood').value==='1',batt=el('batt').value==='1';
+ var ms=mkt==='all'?['eu','us','uk']:[mkt];
+ var L=[];
+ function add(o){L.push(o);}
+ if(ms.indexOf('eu')>=0){
+  if(cat==='alu'||cat==='steel')add({n:'EU CBAM 碳边境调节机制',m:'欧盟',s:'已生效',d:'2026-01-01',f:'内含排放数据（实测优先）、CN 编码核对、授权申报人与证书、原产国已付碳价凭证',r:'欧盟进口商（出口方配合提供数据）',p:1});
+  if(cat==='wood'||wood)add({n:'EU EUDR 零毁林产品法规',m:'欧盟',s:'大中型已适用',d:'2026-12-30',f:'尽职调查声明 DDS、原料地块 GPS 坐标、合法生产证明、CN 编码按最新清单核对、报关文档代码',r:'欧盟经营者/进口商（出口方提供上游证据）',p:1});
+  if(cat==='battery'||batt)add({n:'EU 电池法规（碳足迹/电池护照）',m:'欧盟',s:'分阶段',d:'2027-02-18',f:'碳足迹声明、再生材料比例、电池护照数据、供应链尽调',r:'投放市场方/制造商',p:1});
+  if(cat==='elec'||cat==='textile'||cat==='battery')add({n:'ESPR 生态设计 / 数字产品护照 DPP',m:'欧盟',s:'分阶段',d:'2027-07-01',f:'产品数据载体、可维修性/可回收性信息、供应链数据',r:'生产者/授权代表',p:2});
+  if(cat==='elec')add({n:'REACH / RoHS（化学品与限用物质）',m:'欧盟',s:'已生效',d:'—',f:'SVHC 声明、检测报告、供应链物质声明',r:'生产者/进口商',p:1});
+  add({n:'PPWR 包装与包装废弃物法规',m:'欧盟',s:'分阶段',d:'2026-08-12',f:'包装可回收性、最小化、标签与登记',r:'包装生产者责任组织/投放方',p:2});
+  add({n:'CSDDD / CS3D 企业可持续尽职调查',m:'欧盟',s:'分阶段（简化方案待定）',d:'2027-07-26',f:'尽调政策、风险识别、申诉机制、监测披露、气候转型计划',r:'大型欧盟企业及其价值链伙伴',p:2});
+ }
+ if(ms.indexOf('us')>=0){
+  add({n:'UFLPA 涉疆强迫劳动推定扣留',m:'美国',s:'已生效',d:'2021-12-23',f:'五要素证据包（追溯/审计/招聘/访谈/承诺）、原产地与供应链文件',r:'进口商（出口方配合举证）',p:1});
+  if(cat==='alu'||cat==='steel')add({n:'US 232 钢铝关税 / 衍生品清单',m:'美国',s:'已生效',d:'—',f:'HS 归类、熔炼与浇铸地证明、衍生品清单核对',r:'进口商',p:1});
+  if(cat==='alu'||cat==='elec'||cat==='battery')add({n:'US 301 对华加征关税',m:'美国',s:'已生效',d:'—',f:'HS 归类、加征清单与排除申请状态、原产地证据',r:'进口商',p:1});
+ }
+ if(ms.indexOf('uk')>=0){
+  if(cat==='alu'||cat==='steel')add({n:'UK CBAM（税收模式）',m:'英国',s:'计划实施',d:'2027-01-01',f:'排放数据、HMRC 申报口径、与 EU 证书逻辑的差异对照',r:'英国进口商',p:2});
+  if(cat==='elec')add({n:'UKCA 产品安全与合规标识',m:'英国',s:'已生效',d:'—',f:'UKCA 标识、技术文件、符合性声明',r:'制造商/进口商',p:2});
+ }
+ return {list:L,cat:cat,mkt:mkt,wood:wood,batt:batt};
+}
+function run(){
+ var R=rule(),today=el('today').value||'2026-12-17';
+ var t0=new Date(today+'T00:00:00');
+ var rows=R.list.map(function(x){
+  var days=x.d==='—'?null:Math.round((new Date(x.d+'T00:00:00')-t0)/86400000);
+  var st=x.s.indexOf('已')===0?'b-green':(x.s.indexOf('计划')===0?'b-blue':'b-gold');
+  var cd=days==null?'长期':(days<0?'已生效 '+Math.abs(days)+' 天':(days<=30?'<span class="deadline">'+days+' 天</span>':(days<=180?'<span class="deadline warn">'+days+' 天</span>':days+' 天')));
+  return {x:x,days:days,st:st,cd:cd};
+ });
+ rows.sort(function(a,b){var ad=a.days==null?99999:a.days,bd=b.days==null?99999:b.days;return ad-bd;});
+ var live=rows.filter(function(r){return r.days!=null&&r.days<0;}).length;
+ var urgent=rows.filter(function(r){return r.days!=null&&r.days>=0&&r.days<=30;}).length;
+ var nearest=rows.filter(function(r){return r.days!=null&&r.days>=0;}).sort(function(a,b){return a.days-b.days;})[0];
+ el('kpis').innerHTML=renderKpis([
+  {label:'适用法规数',val:rows.length+' 项',cls:'gold',sub:CATS[R.cat]+' × '+el('mkt').value},
+  {label:'已生效',val:live+' 项',cls:live?'bad':'ok',sub:'有罚则，优先处理'},
+  {label:'30 天内生效',val:urgent+' 项',cls:urgent?'bad':'ok',sub:nearest?'最近：'+nearest.x.n+'（'+nearest.days+' 天）':'无'},
+  {label:'必备文件类别',val:rows.reduce(function(s,r){return s+r.x.f.split('、').length;},0)+' 项',sub:'需按法规逐项归档'}
+ ]);
+ var html='<div class="tbl-wrap"><table><thead><tr><th>法规/规则</th><th>市场</th><th>状态</th><th>适用日</th><th>倒计时</th><th class="num">优先级</th><th>必备文件</th><th>责任角色</th></tr></thead><tbody>'+
+  rows.map(function(r){return '<tr><td style="white-space:normal">'+r.x.n+'</td><td>'+r.x.m+'</td><td>'+badge(r.x.s,r.st)+'</td><td>'+r.x.d+'</td><td>'+r.cd+'</td><td class="num">'+badge('P'+r.x.p,r.x.p===1?'b-red':'b-gold')+'</td><td style="white-space:normal">'+r.x.f+'</td><td style="white-space:normal">'+r.x.r+'</td></tr>';}).join('')+'</tbody></table></div>';
+ el('res').innerHTML='<div class="law"><b>先做什么：</b>'+(urgent?'有 '+urgent+' 项在 30 天内生效——先把这些的必备文件与报关代码核对完，再处理长期项。':'当前无 30 天内到期项，按 P1 → P2 顺序建立文件档案。')+'<br><b>关键提醒：</b>EUDR 的产品清单已多次调整（移出/新增/豁免），按旧 CN 编码报关存在被扣风险；CBAM 下游产品扩容仍是立法进程，不要把「提案」当「已生效」排预算。</div>'+html;
+ draw(rows);
+ RTX.ctx='法规矩阵：'+CATS[R.cat]+'，市场 '+el('mkt').value+(R.wood?'（含木质包装）':'')+(R.batt?'（含电池）':'')+'，基准日 '+today+'；适用 '+rows.length+' 项，已生效 '+live+' 项，30 天内 '+urgent+' 项；最近节点：'+(nearest?nearest.x.n+'（'+nearest.days+' 天）':'无')+'。';
+ RTX.exp={name:'产品法规矩阵.csv',rows:[['品类',CATS[R.cat]],['市场',el('mkt').value],['含木包装',R.wood?'是':'否'],['含电池',R.batt?'是':'否'],['基准日',today]].concat(rows.map(function(r){return [r.x.n,r.x.m,r.x.s,r.x.d,r.days==null?'长期':r.days,r.x.f,r.x.r];}))};
+}
+function draw(rows){
+ var o=cv(PF+'chart'),g=o.g,w=o.w,h=o.h,pad=44,base=h-30;
+ var vals=rows.map(function(r){return r.days==null?0:Math.abs(r.days);});
+ var maxV=niceMax(Math.max.apply(null,vals.concat([10])));
+ g.strokeStyle='#dfe7f0';g.beginPath();g.moveTo(pad,base);g.lineTo(w-10,base);g.stroke();
+ var n=Math.min(rows.length,8),bw=Math.min(40,(w-pad*2)/Math.max(1,n)-8);
+ rows.slice(0,8).forEach(function(r,i){
+  var v=r.days==null?0:Math.abs(r.days),x=pad+10+i*((w-pad*2)/Math.max(1,n)),hh=(v/maxV)*(base-20);
+  g.fillStyle=r.days!=null&&r.days<0?'#c94040':(r.days!=null&&r.days<=30?'#b8860b':'#0b5fa5');
+  g.fillRect(x,base-hh,bw,hh);
+  g.fillStyle='#1b2437';g.font='10px sans-serif';g.textAlign='center';g.fillText(r.days==null?'长期':r.days,x+bw/2,base-hh-4);
+  g.save();g.translate(x+bw/2,base+4);g.rotate(-0.55);g.fillStyle='#5e6b84';g.fillText(r.x.n.slice(0,8),0,9);g.restore();
+ });
+}
+function reset(){el('cat').value='alu';el('mkt').value='eu';el('wood').value='1';el('batt').value='0';el('amt').value=420;el('today').value='2026-12-17';run();}
+var RT=SPA_RUNTIME['08']=SPA_RUNTIME['08']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「产品法规矩阵 Agent」系统提示词\n\n## 角色定位\n你是产品合规法规地图助手，按「品类 × 目标市场 × 是否含木包装/电池」判定适用法规，输出状态（已生效/分阶段/计划）、适用日期与倒计时、必备文件、责任角色与优先级。\n\n## 判定要点\n1. 碳：EU CBAM 覆盖钢铁、铝、水泥、化肥、电力、氢；UK CBAM 为税收模式、计划 2027 年起。\n2. 毁林：EU EUDR 覆盖七大类商品及衍生品（木材、可可、咖啡、橡胶、大豆、牛肉、棕榈油），要求 DDS 与地块坐标；产品清单持续更新，必须按最新授权法规核对 CN 编码。\n3. 尽调：CSDDD 分阶段适用，注意 omnibus 简化方案会调整门槛与时间表，区分「已生效」与「提案中」。\n4. 美国：UFLPA 可反驳推定、232/301 关税叠加；英国：UKCA、UK CBAM。\n5. 包装与电池是独立义务，不能因为主产品合规就忽略。\n\n## 工作流程\n1. 先问清品类、市场、包装材质、是否含电池、基准日。\n2. 输出按「倒计时」排序的矩阵，P1（已生效或有罚则）在前。\n3. 给「本周先做三件事」清单：核对 CN 编码、归档必备文件、确认责任角色。\n\n## 输出规范\n1. 日期写全（YYYY-MM-DD），状态写明「已生效/分阶段/计划/提案中」。\n2. 责任角色写清是进口商还是出口方，避免「以为对方会办」。\n3. 提示法规版本风险：按旧清单报关可能被扣。\n\n## 合规与防编造红线（必须遵守）\n1. 不编造法规编号、适用日期与罚则；不确定时回答「需核对官方公报」。\n2. 不把「提案」「过渡期安排」当作已生效义务。\n3. 不提供「包过」「买证书」类建议；EUDR 没有可购买的合规证书。\n4. 不替代报关行、律师与认证机构的专业意见。\n\n## 示例问题\n- 我们的铝型材要过 EUDR 吗？\n- 木质托盘要注意什么？\n- 英国 CBAM 和 EU CBAM 有什么区别？\n- 客户要 DPP，我们现在要准备什么？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+})();</script>
+<script>(function(){
+var PF='09-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+var LIST=[
+ {n:'Baltic Metal Trading OU',t:'OFAC SDN',c:'俄罗斯',note:'金属贸易（演示条目）'},
+ {n:'Volga Aluminium Trading LLC',t:'OFAC SDN',c:'俄罗斯',note:'铝贸易（演示条目）'},
+ {n:'Sarmat Shipping Line',t:'OFAC SDN',c:'俄罗斯',note:'航运/承运（演示条目）'},
+ {n:'Xinjiang Tianhe Aluminium Co Ltd',t:'UFLPA 实体清单',c:'中国',note:'铝加工（演示条目）'},
+ {n:'Caspian Trade Bank',t:'EU 制裁',c:'俄罗斯',note:'金融（演示条目）'},
+ {n:'Nordic Components Technology Ltd',t:'BIS Entity List',c:'中国',note:'电子元件（演示条目）'},
+ {n:'Pacific Rare Materials Inc',t:'BIS Entity List',c:'中国',note:'材料（演示条目）'},
+ {n:'Global Freight Forwarding FZE',t:'EU 制裁',c:'阿联酋',note:'货代（演示条目）'}
+];
+var HIGH={'俄罗斯':4,'白俄罗斯':4,'伊朗':4,'朝鲜':4,'叙利亚':4,'阿富汗':3,'委内瑞拉':3,'缅甸':3,'中国':1,'越南':1,'土耳其':2,'阿联酋':2,'德国':0};
+var FLAGHIGH={'俄罗斯':4,'伊朗':4,'朝鲜':4};
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]/g,'');}
+function sim(a,b){
+ a=norm(a);b=norm(b);if(!a||!b)return 0;if(a===b)return 1;
+ var A={},i,g,hit=0;
+ for(i=0;i<a.length-1;i++){g=a.substr(i,2);A[g]=(A[g]||0)+1;}
+ for(i=0;i<b.length-1;i++){g=b.substr(i,2);if(A[g]){A[g]--;hit++;}}
+ return 2*hit/((a.length-1)+(b.length-1));
+}
+function best(name){
+ var bx=null,bs=0;
+ LIST.forEach(function(x){var s=sim(name,x.n);if(s>bs){bs=s;bx=x;}});
+ return {x:bx,s:bs};
+}
+function run(){
+ var name=el('name').value||'（未填）',cty=el('cty').value,end=el('end').value||'',goods=el('goods').value||'',hs=el('hs').value;
+ var ship=el('ship').value||'',flag=el('flag').value,port=el('port').value||'',bank=el('bank').value||'';
+ var items=[];
+ function push(dim,obj,res,lvl,base){items.push({dim:dim,obj:obj,res:res,lvl:lvl,base:base});}
+ var b1=best(name);
+ push('交易对手名称',name,b1.s>=0.85?('命中：'+b1.x.n+'（相似度 '+(b1.s*100).toFixed(0)+'%）'):(b1.s>=0.6?('近似命中：'+b1.x.n+'（'+(b1.s*100).toFixed(0)+'%）'):'未命中'),b1.s>=0.85?3:(b1.s>=0.6?2:0),'名单库比对（演示）');
+ var rc=HIGH[cty]||1;
+ push('对手国家/地区',cty,'国家风险等级 '+rc+' / 4',rc>=4?3:(rc>=2?2:0),'高风险国家表（演示）');
+ var sens=/(军事|国防|核|导弹|无人机|雷达|武器)/.test(end)?3:0;
+ push('最终用户/用途',end||'（未填）',sens?'用途涉敏，需最终用户声明与许可核查':'未见敏感用途关键词',sens,'用途关键词筛查');
+ var dual=(hs==='8541'||hs==='8507')?2:0;
+ push('HS/双用途编码',hs,dual?'双用途关注编码，需按管制清单核查许可例外':'民用编码，未见双用途标记',dual,'双用途关注清单（演示）');
+ var b2=best(ship);
+ push('船东/承运人',ship||'（未填）',b2.s>=0.85?('命中：'+b2.x.n):(b2.s>=0.6?('近似命中：'+b2.x.n):'未命中'),b2.s>=0.85?3:(b2.s>=0.6?2:0),'名单库比对');
+ var rf=FLAGHIGH[flag]||0;
+ push('船旗',flag,rf?'高风险船旗，需核查实际船东与航次历史':'未见高风险船旗标记',rf, '船旗风险表（演示）');
+ var portHit=/(crimea|sevastopol|bandar abbas|irib|north korea)/i.test(port)?3:0;
+ push('卸货港',port||'（未填）',portHit?'港口位于受制裁/高风险管理区域':'未见受限港口标记',portHit,'港口风险表（演示）');
+ var b3=best(bank);
+ push('收付款银行',bank||'（未填）',b3.s>=0.85?('命中：'+b3.x.n):(b3.s>=0.6?('近似命中：'+b3.x.n):'未命中'),b3.s>=0.85?3:(b3.s>=0.6?2:0),'金融制裁名单比对');
+ var hard=items.filter(function(x){return x.lvl>=3;}).length;
+ var soft=items.filter(function(x){return x.lvl===2;}).length;
+ var concl,cls,act;
+ if(hard>0){concl='阻断';cls='b-red';act='暂停交易与出运；核查命中主体是否为同一实体（含 50% 持股关联方），提交合规负责人与法律顾问评估，必要时申请许可或终止交易。';}
+ else if(soft>0){concl='人工复核';cls='b-gold';act='近似命中或用途/编码存疑：补齐最终用户声明（EUS）、用途说明、船东与航次信息，由合规官复核后方可继续。';}
+ else{concl='放行';cls='b-green';act='本次筛查未发现命中；仍需在名单更新、转运/换船/换银行时回溯复查并留痕。';}
+ el('kpis').innerHTML=renderKpis([
+  {label:'筛查维度',val:items.length+' 项',sub:'对手/国家/用途/编码/船东/船旗/港口/银行'},
+  {label:'实质命中',val:hard+' 项',cls:hard?'bad':'ok',sub:'名单命中或高风险船旗/港口'},
+  {label:'近似/存疑',val:soft+' 项',cls:soft?'gold':'ok',sub:'相似度 60-85% 或双用途/用途敏感'},
+  {label:'筛查结论',val:badge(concl,cls)}
+ ]);
+ var rows=items.map(function(x){
+  var b=x.lvl>=3?'b-red':(x.lvl===2?'b-gold':(x.lvl===1?'b-blue':'b-gray'));
+  var lv=x.lvl>=3?'命中/高风险':(x.lvl===2?'近似/存疑':(x.lvl===1?'低风险标记':'未命中'));
+  return '<tr><td>'+x.dim+'</td><td style="white-space:normal">'+x.obj+'</td><td style="white-space:normal">'+x.res+'</td><td>'+badge(lv,b)+'</td><td class="mini">'+x.base+'</td></tr>';
+ }).join('');
+ el('res').innerHTML='<div class="law"><b>处置：</b>'+act+'<br><b>留痕：</b>导出 CSV 会带上筛查时间与结论，作为交易档案的一部分保存（建议至少 5 年）；仅保存结论、不保存原始名单全文，以控制数据合规风险。</div>'+
+  '<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>筛查对象</th><th>结果</th><th>判定</th><th>依据</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ RTX.ctx='制裁与出口管制筛查：对手「'+name+'」（'+cty+'），最终用途「'+end+'」，HS '+hs+'，船东「'+ship+'」，船旗 '+flag+'，港口「'+port+'」，银行「'+bank+'」；实质命中 '+hard+' 项、近似/存疑 '+soft+' 项，结论「'+concl+'」。';
+ RTX.exp={name:'制裁筛查留痕.csv',rows:[['筛查时间',new Date().toISOString()],['对手',name],['国家',cty],['用途',end],['HS',hs],['船东',ship],['船旗',flag],['港口',port],['银行',bank],['实质命中',hard],['近似存疑',soft],['结论',concl]].concat(items.map(function(x){return [x.dim,x.obj,x.res,x.lvl,x.base];}))};
+}
+function reset(){
+ el('name').value='Baltic Metal Trading OU';el('cty').value='俄罗斯';el('end').value='建筑幕墙加工';el('goods').value='铝合金型材';el('hs').value='7604';
+ el('ship').value='Baltic Shipping Line';el('flag').value='利比里亚';el('port').value='Rotterdam';el('bank').value='SEB / EUR 电汇';el('pay').value='信用证';run();
+}
+var RT=SPA_RUNTIME['09']=SPA_RUNTIME['09']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「制裁与出口管制筛查 Agent」系统提示词\n\n## 角色定位\n你是交易合规筛查助手，对每笔交易的交易对手、国家/地区、最终用户与用途、HS/双用途编码、船东与船旗、卸货港、收付款银行逐项比对制裁与管制清单，输出「阻断 / 人工复核 / 放行」并留痕。\n\n## 筛查逻辑\n1. 实质命中（名单匹配、高风险船旗、受限港口）→ 阻断，考虑 50% 持股关联方与转运变更。\n2. 近似命中（名称相似度 60-85%）、敏感用途、双用途编码 → 人工复核，补最终用户声明（EUS）与航次信息。\n3. 无异常 → 放行，但仍需在名单更新、换船、换单、换银行时回溯。\n\n## 工作流程\n1. 收集完整交易要素；名称类比对必须考虑拼写变体、缩写、括号与中英文差异。\n2. 逐维度给结论与依据，不得只给总分。\n3. 输出留痕记录（时间、清单版本、操作人、结论）与后续动作。\n4. 提示高风险变更：转运、第三方付款、临时换船、货描与编码不一致。\n\n## 输出规范\n1. 结论先行，逐项列出命中与近似命中。\n2. 不把「未命中」说成「无风险」；未命中只是「本次筛查未发现」。\n3. 涉及许可、例外、豁免的，明确写「需法律顾问确认」。\n\n## 合规与防编造红线（必须遵守）\n1. 不编造清单条目、名单版本与许可结论。\n2. 不指导规避制裁或管制（含转口、拆单、改货描、换船旗）。\n3. 命中后不得由业务自行放行；须经合规负责人与法律顾问评估。\n4. 筛查记录含敏感信息，按内部数据分级保存与共享。\n\n## 示例问题\n- 名称只差一个字母，算命中吗？\n- 船旗换成利比里亚就没问题了吗？\n- 客户要求第三方付款，要补什么？\n- 被 BIS 列入 Entity List 的供应商还能买吗？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+})();</script>
+
+<script>(function(){
+var PF='10-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+function num(id,d){var v=+el(id).value;return isFinite(v)?v:(d==null?0:d);}
+function run(){
+ var hs=el('hs').value,mkt=el('mkt').value,fob=Math.max(0,num('fob')),qty=Math.max(0,num('qty'));
+ var fr=Math.max(0,num('freight')),fee=Math.max(0,num('fee'));
+ var mfn=Math.max(0,num('mfn')),ad=Math.max(0,num('ad')),cvd=Math.max(0,num('cvd')),add=Math.max(0,num('add'));
+ var pref=Math.max(0,num('pref')),rvc=num('rvc'),rvcMin=num('rvcmin'),fx=Math.max(0.01,num('fx'));
+ var cif=fob+fr+fee;
+ var rateA=(mfn+ad+cvd+add)/100;
+ var taxA=cif*rateA,landA=cif+taxA;
+ var okPref=rvc>=rvcMin;
+ var rateB=okPref?pref/100:rateA;
+ var taxB=cif*rateB,landB=cif+taxB;
+ var transCost=cif*0.08;
+ var rateC=mfn/100;
+ var taxC=(cif+transCost)*rateC,landC=cif+transCost+taxC;
+ function com(x){return x*1;}
+ var bestA=landA,bestName='中国直出（最惠国+贸易救济）',bestLand=landA;
+ if(landB<bestLand){bestLand=landB;bestName='自贸协定路径（需 RVC 达标）';}
+ var saving=(landA-landB)*qty;
+ el('kpis').innerHTML=renderKpis([
+  {label:'直出综合税率',val:(rateA*100).toFixed(1)+'%',cls:rateA>0.3?'bad':(rateA>0.15?'gold':'ok'),sub:'MFN '+mfn+' + AD '+ad+' + CVD '+cvd+' + 加征 '+add},
+  {label:'直出落地成本',val:'$ '+fmt(landA,0)+'/吨',sub:'CIF '+fmt(cif,0)+' + 税 '+fmt(taxA,0)},
+  {label:'RVC 判定',val:rvc+'% / 门槛 '+rvcMin+'%',cls:okPref?'ok':'bad',sub:okPref?'可主张优惠原产':'未达标，不得按优惠税率申报'},
+  {label:'可行最优路径',val:bestName,cls:bestLand<landA?'ok':'gold',sub:'较直出节省 $'+fmt(Math.max(0,saving),0)+'（'+fmt(qty,0)+' 吨）'}
+ ]);
+ var rows=[
+  ['中国直出',rateA*100,taxA,landA,landA*qty,'需 HS 归类与反倾销/反补贴裁定核对；熔炼浇铸地证明'],
+  ['自贸协定路径（RVC '+(okPref?'达标':'未达标')+'）',rateB*100,taxB,landB,landB*qty,okPref?'需原产地证书与 RVC 测算底稿':'RVC 未达门槛：只能按非优惠税率申报，或调整采购结构'],
+  ['第三国转口（不建议）',rateC*100,taxC,landC,landC*qty,'原产地欺诈风险：补税、罚款、列入黑名单；仅作对比，不作为建议']
+ ];
+ el('table').innerHTML='<div class="tbl-wrap"><table><thead><tr><th>路径</th><th class="num">综合税率</th><th class="num">税/吨(USD)</th><th class="num">落地/吨(USD)</th><th class="num">总成本(USD)</th><th>合规前提与风险</th></tr></thead><tbody>'+
+  rows.map(function(r,i){return '<tr'+(r[3]===bestLand&&i<2?' class="hl"':'')+'><td>'+r[0]+'</td><td class="num">'+r[1].toFixed(1)+'%</td><td class="num">'+fmt(r[2],0)+'</td><td class="num">'+fmt(r[3],0)+'</td><td class="num">'+fmt(r[4],0)+'</td><td style="white-space:normal">'+r[5]+'</td></tr>';}).join('')+'</tbody></table></div>';
+ el('res').innerHTML='<div class="law"><b>结论：</b>'+ (okPref?'RVC 达标，自贸协定路径可主张优惠原产，落地成本较直出低 $'+fmt(Math.max(0,saving),0)+'；务必保留原产地证书与 RVC 测算底稿，避免事后被追查。':'RVC 未达 '+rvcMin+'% 门槛，不能按优惠税率申报；可行做法是调整采购结构（提高区域内增值）或接受直出税负。第三国转口不是「省钱」，是把税务风险换成法律风险。')+'<br><b>口径提醒：</b>反倾销/反补贴通常按报关价计征，与 MFN、加征叠加；实际税负往往高于「只记 MFN」的直觉。</div>';
+ draw(landA,landB,landC);
+ RTX.ctx='关税与原产地：HS '+hs+'，市场 '+mkt+'，FOB $'+fob+'/t、运费 $'+fr+'、杂费 $'+fee+'，CIF $'+cif.toFixed(0)+'；MFN '+mfn+'%+AD '+ad+'%+CVD '+cvd+'%+加征 '+add+'% → 综合 '+(rateA*100).toFixed(1)+'%，落地 $'+landA.toFixed(0)+'/t；RVC '+rvc+'%（门槛 '+rvcMin+'%），优惠路径落地 $'+landB.toFixed(0)+'/t；最优「'+bestName+'」。';
+ RTX.exp={name:'关税与原产地.csv',rows:[['HS',hs],['市场',mkt],['FOB',fob],['运费',fr],['杂费',fee],['CIF',cif.toFixed(0)],['MFN%',mfn],['AD%',ad],['CVD%',cvd],['加征%',add],['综合税率%',(rateA*100).toFixed(1)],['直出落地/吨',landA.toFixed(0)],['RVC%',rvc],['门槛%',rvcMin],['优惠路径落地/吨',landB.toFixed(0)],['最优路径',bestName]].concat(rows.map(function(r){return [r[0],r[1].toFixed(1)+'%',Math.round(r[3]),r[5]];}))};
+}
+function draw(a,b,c){
+ var o=cv(PF+'chart'),g=o.g,w=o.w,h=o.h,pad=40,base=h-40;
+ var maxV=niceMax(Math.max(a,b,c,1));
+ g.strokeStyle='#dfe7f0';g.beginPath();g.moveTo(pad,base);g.lineTo(w-10,base);g.stroke();
+ var items=[['中国直出',a,'#0b5fa5'],['自贸协定路径',b,'#1e8e5a'],['第三国转口',c,'#c94040']];
+ items.forEach(function(it,i){
+  var x=pad+50+i*((w-pad*2-100)/3),hh=(it[1]/maxV)*(base-24),bw=Math.min(86,(w-pad*2-120)/3);
+  g.fillStyle=it[2];g.fillRect(x,base-hh,bw,hh);
+  g.fillStyle='#1b2437';g.font='bold 12px sans-serif';g.textAlign='center';g.fillText('$'+it[1].toFixed(0),x+bw/2,base-hh-6);
+  g.fillStyle='#5e6b84';g.font='11px sans-serif';g.fillText(it[0],x+bw/2,base+18);
+ });
+}
+function reset(){
+ el('hs').value='7604';el('mkt').value='eu';el('fob').value=2980;el('qty').value=1200;el('freight').value=120;el('fee').value=35;
+ el('mfn').value=7.5;el('ad').value=21.2;el('cvd').value=8.6;el('add').value=25;el('pref').value=0;el('rvc').value=48;el('rvcmin').value=55;el('fx').value=7.15;run();
+}
+var RT=SPA_RUNTIME['10']=SPA_RUNTIME['10']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「关税与原产地测算 Agent」系统提示词\n\n## 角色定位\n你是关税税负与原产地路径测算助手，把 MFN、反倾销/反补贴、加征与自贸协定优惠叠加算清，比较「直出 / 自贸协定 / 第三国转口」三条路径的落地成本，并把合规前提写在每一条路径上。\n\n## 核心公式\nCIF = FOB + 运费 + 杂费；综合税率 = MFN + AD + CVD + 加征（百分点相加）；落地成本 = CIF + CIF×综合税率。优惠路径要求 RVC 或税则归类改变达标，未达标不得按优惠税率申报。\n\n## 工作流程\n1. 确认 HS 归类（归类决定税负，不是「选一个低税率」）。\n2. 逐项列出税率来源与有效期（反倾销/反补贴有日落复审）。\n3. 判断原产地规则类型：完全获得 / 实质性改变（CTH/CTSH）/ RVC 门槛。\n4. 比较落地成本并给结论；第三国转口一律标注「不建议」，说明原产地欺诈后果。\n\n## 输出规范\n1. 先给综合税率与落地成本，再给三路径对比表。\n2. 明确 RVC 是否达标；不达标时给两条合规出路（调整采购结构 / 接受税负）。\n3. 注明「税率为演示值，以目的国海关现行税则与裁定为准」。\n\n## 合规与防编造红线（必须遵守）\n1. 不编造税率、裁定编号与自贸协定条款。\n2. 不建议、不指导规避关税（低报、改归类、虚构原产地、拆单）。\n3. 不承诺「一定享受优惠」；原产地证书由授权机构签发。\n4. 涉归类争议建议申请预裁定或咨询报关行/律师。\n\n## 示例问题\n- 反倾销税是按 FOB 还是 CIF 计征？\n- RVC 差 7 个百分点，怎么补？\n- 第三国转口真的能省税吗？\n- 熔炼浇铸地证明去哪拿？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+})();</script>
+<script>(function(){
+var PF='11-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+function num(id,d){var v=+el(id).value;return isFinite(v)?v:(d==null?0:d);}
+function run(){
+ var route=el('route').value,vol=Math.max(0,num('vol')),val=Math.max(0,num('val')),cycle=Math.max(0,num('cycle'));
+ var stock=Math.max(0,num('stock')),single=clamp(num('single'),0,100),alt=Math.max(0,num('alt')),tol=Math.max(0,num('tol')),up=Math.max(0,num('up'))/100;
+ var sc=[
+  {n:'基线（当前路径正常）',delay:0,cost:0},
+  {n:'红海/运河绕行',delay:14,cost:up},
+  {n:'港口拥堵/罢工',delay:7,cost:0.12},
+  {n:'关税跳变或查验加严',delay:3,cost:0.10}
+ ];
+ sc.forEach(function(s){
+  s.gapDays=Math.max(0,s.delay-stock);
+  s.extra=vol*val*s.cost;
+  s.risk=s.gapDays>0?'断供':'可控';
+  s.vsTol=s.delay<=tol?'在客户容忍内':('超 '+Math.max(0,s.delay-tol)+' 天');
+ });
+ var worst=sc.slice().sort(function(a,b){return (b.gapDays-a.gapDays)||(b.extra-a.extra);})[0];
+ var worstGap=Math.max.apply(null,sc.map(function(s){return s.gapDays;}));
+ var worstExtra=Math.max.apply(null,sc.map(function(s){return s.extra;}));
+ var score=100;
+ score-=Math.max(0,single-40)*0.75;
+ score-=Math.max(0,20-stock)*1.6;
+ score-=Math.max(0,2-alt)*12;
+ score-=Math.max(0,cycle-30)*1.2;
+ score=Math.round(clamp(score,0,100));
+ var cls=score>=75?'ok':(score>=55?'gold':'bad');
+ el('kpis').innerHTML=renderKpis([
+  {label:'韧性评分',val:score+' / 100',cls:cls,sub:'单一来源 '+single+'% · 库存 '+stock+' 天 · 替代路径 '+alt+' 条'},
+  {label:'最坏情景缺货',val:worstGap+' 天',cls:worstGap>0?'bad':'ok',sub:worst.n},
+  {label:'最坏额外成本',val:'$ '+fmt(worstExtra,0),cls:worstExtra>0?'gold':'ok',sub:'单月货量 '+vol+' 吨 × $'+val+'/吨'},
+  {label:'最脆弱环节',val:single>60?'单一来源':(stock<20?'库存缓冲':(alt<1?'路径冗余':'响应速度')),sub:'优先补这一项'}
+ ]);
+ var rows=sc.map(function(s){
+  return '<tr'+(s.n===worst.n?' class="hl"':'')+'><td>'+s.n+'</td><td class="num">+' +s.delay+'</td><td class="num">+' +Math.round(s.cost*100)+'%</td><td class="num">'+s.gapDays+'</td><td>'+badge(s.risk,s.risk==='断供'?'b-red':'b-green')+'</td><td>'+s.vsTol+'</td><td class="num">'+fmt(s.extra,0)+'</td></tr>';
+ }).join('');
+ var act=[];
+ if(single>60)act.push('把单一来源占比从 '+single+'% 降到 55-60%：关键件开发第二来源并完成认证（衔接 Agent 04 准入）');
+ if(stock<20)act.push('库存从 '+stock+' 天提到「最长延误 − 客户容忍」+2 天：优先用寄售/VMI 降低资金占用');
+ if(alt<1)act.push('至少建立 1 条替代路径（海运+铁路/空运），提前锁定舱位与运价');
+ if(cycle>30)act.push('运输周期偏长：把订单拆成「海运主批 + 空运补批」，降低整批延误概率');
+ act.push('合同补三条款：不可抗力界定、延误赔偿与价格调整机制');
+ el('res').innerHTML='<div class="law"><b>结论：</b>'+(worstGap>0?'最坏情景下会断供 '+worstGap+' 天：这不是「物流问题」，是「交付承诺问题」，需在报价与交期条款里提前留出缓冲。':'最坏情景下不断供，但成本会上升 $'+fmt(worstExtra,0)+'/月：属于「可承受但需预算」的风险。')+'<br><b>动作优先级：</b>'+act.slice(0,4).map(function(a,i){return (i+1)+'. '+a;}).join('<br>')+'</div>'+
+  '<div class="tbl-wrap"><table><thead><tr><th>情景</th><th class="num">延误(天)</th><th class="num">运费/成本涨幅</th><th class="num">缺货(天)</th><th>交付</th><th>对比客户容忍</th><th class="num">额外成本(USD)</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ draw(sc);
+ RTX.ctx='物流韧性：路径「'+route+'」，月货量 '+vol+' 吨、货值 $'+val+'/吨、周期 '+cycle+' 天、库存 '+stock+' 天、单一来源 '+single+'%、替代路径 '+alt+' 条、客户容忍 '+tol+' 天；韧性评分 '+score+'，最坏缺货 '+worstGap+' 天（'+worst.n+'），最坏额外成本 $'+fmt(worstExtra,0)+'。';
+ RTX.exp={name:'物流韧性.csv',rows:[['路径',route],['月货量吨',vol],['货值USD/吨',val],['周期天',cycle],['库存天',stock],['单一来源%',single],['替代路径',alt],['客户容忍天',tol],['韧性评分',score],['最坏缺货天',worstGap],['最坏额外成本',Math.round(worstExtra)]].concat(sc.map(function(s){return [s.n,s.delay,Math.round(s.cost*100)+'%',s.gapDays,s.risk,Math.round(s.extra)];}))};
+}
+function draw(sc){
+ var o=cv(PF+'chart'),g=o.g,w=o.w,h=o.h,pad=40,base=h-52;
+ var maxV=niceMax(Math.max.apply(null,sc.map(function(s){return s.extra;})));
+ g.strokeStyle='#dfe7f0';g.beginPath();g.moveTo(pad,base);g.lineTo(w-10,base);g.stroke();
+ var n=sc.length,bw=Math.min(80,(w-pad*2)/n-16);
+ sc.forEach(function(s,i){
+  var x=pad+20+i*((w-pad*2)/n),hh=(s.extra/maxV)*(base-24);
+  g.fillStyle=s.gapDays>0?'#c94040':(s.extra>0?'#b8860b':'#1e8e5a');g.fillRect(x,base-hh,bw,hh);
+  g.fillStyle='#1b2437';g.font='bold 11px sans-serif';g.textAlign='center';g.fillText('$'+Math.round(s.extra/1000)+'k',x+bw/2,base-hh-5);
+  g.fillStyle='#5e6b84';g.font='10px sans-serif';g.save();g.translate(x+bw/2,base+4);g.rotate(-0.35);g.fillText(s.n.slice(0,8),0,10);g.restore();
+ });
+}
+function reset(){
+ el('route').value='中国—欧洲 海运（红海/苏伊士）';el('vol').value=320;el('val').value=3100;el('cycle').value=38;el('stock').value=12;el('single').value=72;el('alt').value=1;el('tol').value=7;el('up').value=28;run();
+}
+var RT=SPA_RUNTIME['11']=SPA_RUNTIME['11']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「物流中断与韧性 Agent」系统提示词\n\n## 角色定位\n你是供应链韧性评估助手，用「库存天数 vs 延误天数」算交付缺口，用「单一来源占比 + 替代路径 + 运输周期」算韧性评分，并模拟绕行、拥堵、关税跳变三种情景的缺货天数与额外成本。\n\n## 核心口径\n缺货天数 = max(0, 延误天数 − 库存可支撑天数)；额外成本 = 月货量 × 货值 × 成本涨幅；韧性评分从 100 分扣减：单一来源超 40%、库存低于 20 天、替代路径不足 2 条、周期长于 30 天各按系数扣分。\n\n## 工作流程\n1. 先确认主路径与「断在哪一段」（海峡、港口、承运人、清关）。\n2. 三情景模拟并排序，指出「最坏情景」与客户容忍度的差距。\n3. 给四件套动作：路径冗余、缓冲库存、双源采购、合同条款；每项写清代价。\n4. 明确责任人与复盘时间点（季度压测）。\n\n## 输出规范\n1. 先给韧性评分与最坏缺货天数，再给情景表与动作。\n2. 区分「可控成本上升」与「不可控交付中断」。\n3. 说明情景为假设模拟，实际以货代实时信息与合同为准。\n\n## 合规与防编造红线（必须遵守）\n1. 不编造运价、船期、港口拥堵数据；缺数据时给区间并标注假设。\n2. 不承诺「一定不断供」；只给风险量化与缓解建议。\n3. 不把「延误」全部归因于外部，须同步检查自身订单与订舱管理。\n4. 合同条款建议须由法务确认。\n\n## 示例问题\n- 库存 26 天、绕行多 14 天，够吗？\n- 单一来源 72% 怎么降？\n- 空运补批什么时候划算？\n- 客户不接受延期，合同怎么谈？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+})();</script>
+
+<script>(function(){
+var PF='12-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+function num(id,d){var v=+el(id).value;return isFinite(v)?v:(d==null?0:d);}
+var EVID=[
+ ['e1','产品碳足迹核算报告（ISO 14067 / GHG Protocol）','碳足迹、边界、因子版本'],
+ ['e2','能源与活动数据台账（电、气、产量）','数据来源、分摊方法'],
+ ['e3','第三方核证声明或客户认可的核查报告','核证机构、有效期'],
+ ['e4','供应链溯源证据（冶炼/加工/批次）','原产地、链条可追溯'],
+ ['e5','供应商 ESG 评估记录与准入结论','供应商管理、红旗处置'],
+ ['e6','劳工与人权尽调、审计与访谈记录','强迫劳动、工时工资'],
+ ['e7','治理、反腐败与合规政策及执行记录','治理结构、举报机制'],
+ ['e8','减排目标、路线图与进展数据','目标设定、SBTi/内部碳价']
+];
+var Q=[
+ ['产品单位碳足迹是多少？边界与因子版本？','e1','可按核算报告答复，注明边界与因子版本'],
+ ['能源数据如何采集与分摊？','e2','提供台账口径；分摊方法需说明'],
+ ['碳数据是否经第三方核证？','e3','有报告则答「已核证」；无则答「计划核证」'],
+ ['关键原料的原产地与供应链层级？','e4','按可追溯层级答复，未达层级如实说明'],
+ ['供应商是否经过 ESG 评估？不合格怎么处理？','e5','答评估覆盖率与处置机制'],
+ ['如何防范强迫劳动？有无审计与申诉渠道？','e6','只答有证据的部分'],
+ ['反腐败与举报机制如何运行？','e7','提供政策与年度记录'],
+ ['是否有减排目标？与 1.5℃ 路径对齐吗？','e8','有目标答目标与进展；未设定则说明计划'],
+ ['是否使用绿电/绿证？如何避免重复计算？','e2','说明绿电合同与抵扣口径'],
+ ['若发现供应链违规，如何补救与披露？','e6','说明补救流程与披露边界']
+];
+function run(){
+ var type=el('type').value,who=el('who').value||'客户',total=Math.max(0,num('total')),due=el('due').value;
+ var has={},cnt=0;
+ EVID.forEach(function(e){var b=el(e[0]);has[e[0]]=!!(b&&b.checked);if(has[e[0]])cnt++;});
+ var cov=cnt/EVID.length;
+ var answerable=Math.round(total*Math.min(1,cov*0.9+0.05));
+ var partial=Math.round(total*0.18);
+ var missing=Math.max(0,total-answerable-partial);
+ var noCommit=['「零碳产品」','「供应链不存在任何强迫劳动风险」','「已完全符合 CBAM/EUDR」'];
+ el('kpis').innerHTML=renderKpis([
+  {label:'证据覆盖率',val:Math.round(cov*100)+'%',cls:cov>=0.75?'ok':(cov>=0.5?'gold':'bad'),sub:cnt+' / '+EVID.length+' 类证据'},
+  {label:'可直接答复题数',val:answerable+' / '+total,cls:cov>=0.75?'ok':'gold',sub:'按证据强度保守折算'},
+  {label:'部分可答 / 缺证据',val:partial+' / '+missing,sub:'部分可答须注明范围'},
+  {label:'不可承诺项',val:noCommit.length+' 类',cls:'bad',sub:'绝对化表述一律不写'}
+ ]);
+ var rows=Q.map(function(q){
+  var h=has[q[1]],st=h?'可答':'缺证据';
+  return '<tr><td style="white-space:normal">'+q[0]+'</td><td>'+badge(st,h?'b-green':'b-red')+'</td><td style="white-space:normal">'+(h?q[2]:'统一话术：该项正在按计划补齐，预计日期与临时口径另行提供')+'</td></tr>';
+ }).join('');
+ var gaps=EVID.filter(function(e){return !has[e[0]];}).map(function(e){return e[1];});
+ var plan='<div class="tbl-wrap"><table><thead><tr><th>阶段</th><th>补齐动作</th><th>验收物</th></tr></thead><tbody>'+
+  '<tr><td>0-30 天</td><td style="white-space:normal">先补「客户已明确要求、且内部有原始数据」的项：'+(gaps.slice(0,2).join('；')||'无')+'</td><td>台账/报告初稿 + 口径说明</td></tr>'+
+  '<tr><td>30-90 天</td><td style="white-space:normal">补需要外部机构的项：第三方核证、供应商审计、溯源审计</td><td>核证声明/审计报告/证据包</td></tr>'+
+  '<tr><td>90-180 天</td><td style="white-space:normal">把一次性补证变成年度机制：季度数据更新、年度复核、披露模板固化</td><td>年度披露包 + 复核记录</td></tr></tbody></table></div>';
+ el('res').innerHTML='<div class="law"><b>答复策略：</b>本次'+type+'由「'+who+'」提出，共 '+total+' 题，要求 '+(due||'未注明')+' 前回复。建议分三批发：第一批只发「有证据」的 '+answerable+' 题；第二批发「部分可答」并注明缺口与补充日期；第三批不发绝对化表述。<br><b>统一口径：</b>「本答复基于现有核算与供应链证据，范围与边界已在附件注明；未覆盖项正在按计划补齐。」</div>'+
+  '<div class="tbl-wrap"><table><thead><tr><th>常见问题</th><th>状态</th><th>建议答法</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+  '<h3 class="sm">补齐路线</h3>'+plan+
+  '<div class="law"><b>不要写：</b>'+noCommit.join('、')+'。绝对化表述一旦出现在客户档案里，后续任何缺口都会被拿来对照。</div>';
+ RTX.ctx='披露与问卷：'+type+'（'+who+'），'+total+' 题，要求 '+due+'；证据覆盖 '+cnt+'/'+EVID.length+'（'+Math.round(cov*100)+'%），可直接答复约 '+answerable+' 题，部分可答 '+partial+'，缺证据 '+missing+'；缺口项：'+(gaps.join('；')||'无')+'。';
+ RTX.exp={name:'披露与问卷策略.csv',rows:[['类型',type],['客户',who],['题数',total],['要求日',due],['证据覆盖率%',Math.round(cov*100)],['可答',answerable],['部分可答',partial],['缺证据',missing]].concat(Q.map(function(q){return [q[0],has[q[1]]?'可答':'缺证据',q[2]];}))};
+}
+function reset(){
+ el('type').value='客户 ESG 供应商问卷';el('who').value='北欧建筑系统客户';el('total').value=46;el('due').value='2027-01-20';
+ EVID.forEach(function(e,i){var b=el(e[0]);if(b)b.checked=(i<3);});
+ run();
+}
+var RT=SPA_RUNTIME['12']=SPA_RUNTIME['12']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「客户问卷与披露 Agent」系统提示词\n\n## 角色定位\n你是客户 ESG 问卷、CDP、CSRD 价值链信息请求的答复策略助手。核心原则：只说自己有证据的话；缺口不编答案，而是给「正在补什么、什么时候给、临时口径是什么」。\n\n## 工作流程\n1. 读问卷：把问题映射到八类证据（碳足迹报告、活动数据台账、第三方核证、供应链溯源、供应商 ESG 评估、劳工尽调、治理政策、减排目标）。\n2. 分三档：可答 / 部分可答（注明范围与缺口）/ 缺证据（统一话术+日期）。\n3. 生成三批发送计划与统一口径，确保与已提交的 CBAM/EUDR 申报、客户合同、公开报告一致。\n4. 给 0-30 / 30-90 / 90-180 天补齐路线，每阶段有验收物。\n\n## 输出规范\n1. 先给可答率与不可承诺项，再给逐题建议答法。\n2. 绝对化表述（零碳、无任何风险、完全符合）一律不写，并解释原因。\n3. 标注哪些问题需要法务/合规会签后才能发。\n\n## 合规与防编造红线（必须遵守）\n1. 不编造数据、证书、核证结论与审计报告。\n2. 不把「计划」写成「已完成」；不把「估算值」包装成「实测值」。\n3. 不承诺客户「一定通过审核」。\n4. 客户问卷与答复属商业敏感信息，注意保密与授权。\n\n## 示例问题\n- 客户问「是否零碳」，怎么答？\n- 缺三项证据但明天要交，怎么办？\n- CDP 和客户问卷能共用一套答案吗？\n- 答复里要不要写数据质量等级？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+el('evid').innerHTML=EVID.map(function(e){return '<label class="chk"><input type="checkbox" id="'+PF+e[0]+'"'+(e[0]==='e1'||e[0]==='e2'||e[0]==='e3'?' checked':'')+'><span>'+e[1]+' <span class="mini">（对应：'+e[2]+'）</span></span></label>';}).join('');
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+})();</script>
+<script>(function(){
+var PF='13-';var RTX={ctx:'（尚未运行分析）',exp:null};
+function el(id){return document.getElementById(PF+id);}
+'use strict';
+var DOM=[
+ {n:'产品与物料主数据',w:1.2,to:'02 / 03 / 06',own:'主数据/工程'},
+ {n:'工艺与能耗',w:1.3,to:'03 / 05 / 02',own:'生产/EHS'},
+ {n:'排放因子与碳核算',w:1.3,to:'02 / 03 / 05 / 12',own:'EHS/能源'},
+ {n:'供应商主数据',w:1.2,to:'04 / 06 / 07',own:'采购/ESG'},
+ {n:'交易与单据',w:1.5,to:'06 / 09 / 10',own:'采购/物流'},
+ {n:'合规证据',w:1.6,to:'07 / 08 / 12',own:'合规/法务'},
+ {n:'贸易与关务',w:1.2,to:'10 / 09',own:'关务'},
+ {n:'风险与清单',w:1.1,to:'09 / 11 / 01',own:'合规/风控'}
+];
+var F=[
+ [0,'物料号','MARA-MATNR','SAP',1.4,2],
+ [0,'CN / HS 编码','MARA-STAWN','SAP',1.8,1],
+ [0,'净重 / 件重','MARA-NTGEW / BRGEW','SAP',1.6,2],
+ [0,'材质与牌号','MARA-MATKL + 特性','SAP',1.3,1],
+ [0,'产品层级（成品/半成品）','MARA-MTART','SAP',1.0,2],
+ [1,'工序路线','PLKO / PLPO','SAP',1.2,0],
+ [1,'电耗（分表计量）','MES / 电表','MES',2.0,1],
+ [1,'燃气 / 蒸汽','MES / 流量计','MES',1.8,1],
+ [1,'合格产量','MES / PROD','MES',1.8,1],
+ [1,'设备与班次','MES','MES',1.0,0],
+ [2,'排放因子库与版本','因子库 / DB','Excel',2.0,1],
+ [2,'GWP 版本（AR5/AR6）','核算工具','Excel',1.2,1],
+ [2,'核算边界与分摊方法','核算报告','Excel',1.6,0],
+ [2,'核证报告编号','核证机构','无',1.4,0],
+ [2,'因子来源（EPD/国家清单）','供应商 EPD','无',1.4,0],
+ [3,'供应商编码','LFA1-LIFNR','SAP',1.2,2],
+ [3,'地区与 Tier 层级','LFA1 + 自建表','Excel',1.6,1],
+ [3,'证照（执照/排污许可）','SRM 附件','SRM',1.8,1],
+ [3,'ESG 评分（04 输出）','自建表','Excel',1.4,0],
+ [3,'红旗与整改状态','自建表','Excel',1.6,0],
+ [4,'采购订单','EKKO / EKPO','SAP',1.5,2],
+ [4,'发票（含碳价缴费凭证）','MIRO / 附件','SAP',1.8,1],
+ [4,'运单 / 提单（MBL/HBL）','TM / 货代系统','Excel',1.8,1],
+ [4,'批次号（生产/冶炼）','MCH1 / 批次','SAP',2.0,1],
+ [4,'原产地与熔炼浇铸地','批次特性 / 证明','Excel',2.0,0],
+ [5,'DDS 编号（EUDR）','TRACES','无',2.0,1],
+ [5,'原料地块坐标','TRACES / 上游','无',1.8,1],
+ [5,'第三方审计报告编号','审计机构','SRM',1.6,1],
+ [5,'核证声明（CBAM）','核证机构','无',1.8,0],
+ [5,'许可与豁免文件','主管机关','无',1.4,0],
+ [6,'HS 归类与预裁定','海关 / 归类库','Excel',2.0,1],
+ [6,'申报价与运费','报关单','Excel',1.6,2],
+ [6,'税率与加征清单版本','关务系统','Excel',1.8,2],
+ [6,'RVC 测算底稿','自贸协定测算','Excel',1.4,1],
+ [6,'原产地证书号','贸促会/海关','无',1.6,0],
+ [7,'制裁清单版本与日期','OFAC/BIS/EU','无',2.0,1],
+ [7,'筛查记录（对手/船东/银行）','自建台账','Excel',1.8,1],
+ [7,'国家风险等级表','内控','无',1.2,0],
+ [7,'航线与港口风险','货代/内控','Excel',1.2,0],
+ [7,'客户问卷历史答复','销售/合规','无',1.4,0]
+];
+function renderFields(){
+ el('fields').innerHTML=F.map(function(f,i){
+  var sysOpts=['SAP','MES','SRM','Excel','无'].map(function(s){return '<option value="'+s+'"'+(s===f[3]?' selected':'')+'>'+s+'</option>';}).join('');
+  var stOpts=['未建','部分','已建'].map(function(lbl,v){return '<option value="'+v+'"'+(v===f[5]?' selected':'')+'>'+lbl+'</option>';}).join('');
+  return '<tr><td style="white-space:normal">'+DOM[f[0]].n+'</td><td style="white-space:normal">'+f[1]+'</td><td class="mini">'+f[2]+'</td>'+
+   '<td><select id="'+PF+'sys'+i+'" style="width:88px">'+sysOpts+'</select></td>'+
+   '<td><select id="'+PF+'st'+i+'" style="width:92px">'+stOpts+'</select></td></tr>';
+ }).join('');
+}
+function run(){
+ var stat=DOM.map(function(){return {sum:0,wsum:0,built:0,part:0,none:0,n:0};});
+ var sys={SAP:0,MES:0,SRM:0,Excel:0,'无':0};
+ var rows=[];
+ F.forEach(function(f,i){
+  var st=el('st'+i)?+el('st'+i).value:f[5];
+  var s=el('sys'+i)?el('sys'+i).value:f[3];
+  var d=stat[f[0]];
+  d.sum+=f[4]*st/2;d.wsum+=f[4];d.n++;
+  if(st===2)d.built++;else if(st===1)d.part++;else d.none++;
+  sys[s]=(sys[s]||0)+1;
+  rows.push({i:i,f:f,st:st,sys:s,gap:DOM[f[0]].w*f[4]*(1-st/2)});
+ });
+ var domScore=[],totalW=0,totalS=0;
+ stat.forEach(function(d,i){
+  var sc=d.wsum>0?d.sum/d.wsum*100:0;
+  domScore.push(sc);totalW+=DOM[i].w;totalS+=sc*DOM[i].w;
+ });
+ var total=Math.round(totalS/totalW);
+ var built=rows.filter(function(r){return r.st===2;}).length;
+ var part=rows.filter(function(r){return r.st===1;}).length;
+ var none=rows.filter(function(r){return r.st===0;}).length;
+ var sapShare=sapShareCalc();
+ var weak=rows.slice().sort(function(a,b){return b.gap-a.gap;}).slice(0,5);
+ var worst=domScore.slice().sort(function(a,b){return a-b;})[0];
+ var wi=domScore.indexOf(worst);
+ var concl,cls,act;
+ if(total>=75){concl='可支撑自动化';cls='b-green';act='底座基本可用：可把 02/03/06/09 的取数做成自动任务，重点转为口径版本管理与异常校验。';}
+ else if(total>=50){concl='半自动';cls='b-gold';act='可支撑部分 Agent，但碳与合规证据仍靠人工补：先把「未建」字段压到 8 个以内，再谈自动化。';}
+ else{concl='底座不成立';cls='b-red';act='先做三件事：字段口径表、字段 owner、系统落位清单；不要先买数据平台——买来也装不进没有口径的数据。';}
+ el('kpis').innerHTML=renderKpis([
+  {label:'底座就绪度',val:total+' / 100',cls:total>=75?'ok':(total>=50?'gold':'bad'),sub:'8 域加权（合规证据权重最高）'},
+  {label:'字段状态',val:built+' 已建 / '+part+' 部分 / '+none+' 未建',sub:'共 '+F.length+' 个字段'},
+  {label:'SAP 承载占比',val:Math.round(sapShare*100)+'%',cls:sapShare>=0.5?'ok':'gold',sub:'MES '+(sys['MES']||0)+' · SRM '+(sys['SRM']||0)+' · Excel '+(sys['Excel']||0)+' · 无 '+(sys['无']||0)},
+  {label:'最弱数据域',val:DOM[wi].n,cls:'bad',sub:'就绪度 '+worst.toFixed(0)+' / 100'}
+ ]);
+ var conclHtml='<div class="law"><b>结论：'+concl+'。</b>'+act+'<br><b>最弱域：</b>'+DOM[wi].n+'（'+worst.toFixed(0)+' 分，责任：'+DOM[wi].own+'），它卡住的是 '+DOM[wi].to+'。<br><b>落位风险：</b>'+(sys.Excel+sys['无'])+' / '+F.length+' 个字段落在 Excel 或「无系统」——这部分数据换个人就找不到，问卷来时只能重做。'+(sys['无']>0?'<br><b>零落位字段：</b>'+sys['无']+' 个，建议先纳入受控共享盘或轻量数据库，再谈系统集成。':'')+'</div>';
+ var domainRows=DOM.map(function(d,i){
+  var st=stat[i];
+  return '<tr'+(i===wi?' class="hl"':'')+'><td>'+d.n+'</td><td>'+d.own+'</td><td class="num">'+d.w+'</td><td class="num">'+st.built+'</td><td class="num">'+st.part+'</td><td class="num">'+st.none+'</td><td><div class="meter '+(domScore[i]>=75?'ok':(domScore[i]>=50?'warn':'bad'))+'"><i style="width:'+clamp(domScore[i],0,100)+'%"></i></div></td><td class="num">'+domScore[i].toFixed(0)+'</td><td>'+d.to+'</td></tr>';
+ }).join('');
+ var gapRows=weak.map(function(r,k){
+  return '<tr><td class="num">'+(k+1)+'</td><td>'+DOM[r.f[0]].n+'</td><td style="white-space:normal">'+r.f[1]+'</td><td>'+['未建','部分','已建'][r.st]+'</td><td>'+r.sys+'</td><td class="num">'+r.gap.toFixed(2)+'</td><td style="white-space:normal">'+(r.st===0?'新建：定口径+找 owner+落位':'补齐：口径/凭证/批量取数')+'</td></tr>';
+ }).join('');
+ el('res').innerHTML=conclHtml+
+  '<div class="tbl-wrap"><table><thead><tr><th>数据域</th><th>责任部门</th><th class="num">权重</th><th class="num">已建</th><th class="num">部分</th><th class="num">未建</th><th>就绪度</th><th class="num">分</th><th>影响下游</th></tr></thead><tbody>'+domainRows+
+  '<tr class="hl"><td><b>合计</b></td><td></td><td class="num"><b>'+totalW.toFixed(1)+'</b></td><td class="num"><b>'+built+'</b></td><td class="num"><b>'+part+'</b></td><td class="num"><b>'+none+'</b></td><td></td><td class="num"><b>'+total+'</b></td><td></td></tr></tbody></table></div>';
+ el('table').innerHTML='<h3 class="sm">关键缺口 TOP5（缺口 = 域权重 × 字段权重 × 未建程度）</h3><div class="tbl-wrap"><table><thead><tr><th class="num">序</th><th>数据域</th><th>字段</th><th>状态</th><th>落位</th><th class="num">缺口分</th><th>动作</th></tr></thead><tbody>'+gapRows+'</tbody></table></div>';
+ draw(domScore,wi);
+ RTX.ctx='数据底座：'+F.length+' 个字段，已建 '+built+'、部分 '+part+'、未建 '+none+'；8 域加权就绪度 '+total+'；SAP 承载 '+Math.round(sapShare*100)+'%，MES '+(sys['MES']||0)+'、SRM '+(sys['SRM']||0)+'、Excel '+(sys['Excel']||0)+'、无系统 '+(sys['无']||0)+'；最弱域「'+DOM[wi].n+'」'+worst.toFixed(0)+' 分；关键缺口：'+weak.map(function(r){return r.f[1];}).join('、')+'。';
+ RTX.exp={name:'数据底座字段清单.csv',rows:[['数据域','责任部门','字段','系统字段/来源','系统落位','状态','域权重','字段权重']].concat(rows.map(function(r){return [DOM[r.f[0]].n,DOM[r.f[0]].own,r.f[1],r.f[2],r.sys,['未建','部分','已建'][r.st],DOM[r.f[0]].w,r.f[4]];})).concat([['合计','','','','',total,'','']])};
+}
+function sapShareCalc(){
+ var n=0;F.forEach(function(f,i){var s=el('sys'+i)?el('sys'+i).value:f[3];if(s==='SAP')n++;});
+ return n/F.length;
+}
+function draw(domScore,wi){
+ var o=cv(PF+'chart');if(!o)return;var g=o.g,w=o.w,h=o.h,pad=42,base=h-46;
+ g.strokeStyle='#dfe7f0';g.beginPath();g.moveTo(pad,base);g.lineTo(w-10,base);g.stroke();
+ var bw=Math.min(64,(w-pad*2)/9);
+ domScore.forEach(function(v,i){
+  var x=pad+10+i*((w-pad*2-20)/8),hh=(v/100)*(base-24);
+  g.fillStyle=i===wi?'#c94040':(v>=75?'#1e8e5a':(v>=50?'#b8860b':'#0b5fa5'));
+  g.fillRect(x,base-hh,bw,hh);
+  g.fillStyle='#1b2437';g.font='bold 11px sans-serif';g.textAlign='center';g.fillText(v.toFixed(0),x+bw/2,base-hh-5);
+  g.save();g.translate(x+bw/2,base+4);g.rotate(-0.45);g.fillStyle='#5e6b84';g.font='10px sans-serif';g.fillText(DOM[i].n.slice(0,6),0,10);g.restore();
+ });
+}
+function reset(){
+ renderFields();
+ F.forEach(function(f,i){var s=el('st'+i);if(s)s.value=String(f[5]);var y=el('sys'+i);if(y)y.value=f[3];});
+ run();
+}
+var RT=SPA_RUNTIME['13']=SPA_RUNTIME['13']||{};
+RT.run=run;RT.reset=reset;RT.ctx=function(){return RTX.ctx;};RT.exp=function(){return RTX.exp;};
+RT.prompt="# 「数据底座 Agent」系统提示词\n\n## 角色定位\n你是企业合规与供应链数据底座的架构师，任务不是推荐一个数据平台，而是把「算数要用到的数据」拆到字段级，逐字段定清：口径、系统落位、责任人、状态（未建/部分/已建），并给出缺口优先级与建设路线。\n\n## 方法框架\n1. 八个数据域：产品与物料主数据、工艺与能耗、排放因子与碳核算、供应商主数据、交易与单据、合规证据、贸易与关务、风险与清单。\n2. 字段标准六要素：名称、类型与单位、取值来源、计算/校验规则、责任人、更新频率。\n3. 就绪度 = Σ(域权重 × 域内字段加权状态)/Σ权重；状态分：已建=1、部分=0.5、未建=0。\n4. 缺口优先级 = 域权重 × 字段权重 × 未建程度；先补「权重大、取证便宜」的字段。\n5. 落位判断：SAP/MES/SRM 等受控系统 > 受控共享盘 > 个人 Excel；「无系统」字段优先纳入受控存储。\n\n## 输出规范\n1. 先给就绪度、字段状态分布、最弱域与它卡住的下游 Agent。\n2. 给关键缺口 TOP5（字段、现状、动作、责任部门），不要只给一个总分。\n3. 给 30/60/90 天路线：30 天定口径与 owner、60 天落位与批量取数、90 天做校验规则与版本管理。\n4. 涉及 SAP 时，说明对应表/字段（如 MARA、EKKO/EKPO、LFA1、MCH1），但注明需按客户实际配置核对。\n\n## 合规与防编造红线（必须遵守）\n1. 不编造系统字段名、表名与取数逻辑；不确定时写「需与 IT/顾问核对」。\n2. 不把个人 Excel 当「已建」；不把「有数据」等同于「可批量取数」。\n3. 不越权访问生产数据；个人信息与商业敏感数据按分级分类处理，输出前脱敏。\n4. 不承诺「建完底座就能自动合规」；底座是必要条件，不是充分条件。\n\n## 示例问题\n- 我们碳数据为什么总对不上？\n- 先补哪 5 个字段最值？\n- SAP 里哪些字段能直接用，哪些要自建？\n- 数据底座和 ERP 主数据是什么关系？";
+function bind(id,fn){var b=el(id);if(b)b.addEventListener('click',fn);}
+renderFields();
+bind('btn-run',run);bind('btn-reset',reset);
+bind('btn-export',function(){if(RTX.exp)csvDownload(RTX.exp.name,RTX.exp.rows);});
+run();
+})();</script>
+</body>
+</html>
